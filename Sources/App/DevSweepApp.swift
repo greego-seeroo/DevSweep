@@ -81,15 +81,102 @@ struct DevSweepApp: App {
         }
         .defaultSize(width: 1180, height: 800)
         .windowResizability(.contentMinSize)
-        .commands {
-            CommandGroup(replacing: .newItem) {}
-            CommandGroup(after: .toolbar) {
-                Button(action: model.rescan) { Text("Rescan", comment: "Menu item and header button: run the scan again.") }
-                    .keyboardShortcut("r", modifiers: .command)
-                Divider()
-                LanguageMenu()
-            }
+        .commands { DevSweepCommands(model: model) }
+
+        // DevSweep ▸ Settings (⌘,): folders, exclusions, language.
+        Settings {
+            SettingsView()
+                .environmentObject(model)
         }
     }
 }
 
+// MARK: - Menu bar
+
+/// Everything the window's old Tools menu held, in the menus a Mac user looks
+/// in: selecting in Edit, what is shown in View, and the actions that move
+/// files in their own Clean menu — never next to view commands.
+struct DevSweepCommands: Commands {
+    @ObservedObject var model: ScanModel
+
+    private var listMode: Bool { model.audience != .overview }
+
+    var body: some Commands {
+        CommandGroup(replacing: .newItem) {}
+
+        CommandGroup(after: .pasteboard) {
+            Divider()
+            Button("Select all safe items") { model.selectAllSafe() }
+                .keyboardShortcut("a", modifiers: [.command, .shift])
+                .disabled(!listMode || model.safeBytes == 0)
+            Button("Clear selection") { model.clearSelection() }
+                .keyboardShortcut("a", modifiers: [.command, .option])
+                .disabled(model.selected.isEmpty)
+        }
+
+        CommandGroup(after: .toolbar) {
+            Button(action: model.rescan) { Text("Rescan", comment: "Menu item and header button: run the scan again.") }
+                .keyboardShortcut("r", modifiers: .command)
+                .disabled(model.scanning)
+            Divider()
+            ForEach(Array(Audience.allCases.enumerated()), id: \.element) { index, mode in
+                Button { model.setAudience(mode) } label: { Text(mode.label) }
+                    .keyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: .command)
+            }
+            Divider()
+            Button("Expand all groups") { model.collapsed.removeAll() }
+                .disabled(!listMode)
+            Button("Collapse all groups") { model.collapsed = Set(model.groups.map(\.name)) }
+                .disabled(!listMode)
+            Picker(selection: $model.filter) {
+                Text("All", comment: "Safety filter segment: show every row.").tag(SafetyTag?.none)
+                ForEach(SafetyTag.allCases, id: \.self) { tag in
+                    Text(tag.label).tag(SafetyTag?.some(tag))
+                }
+            } label: {
+                Text("Safety Filter", comment: "Name of the All/Safe/Review/Protected filter (View menu).")
+            }
+            .disabled(!listMode)
+            Toggle(isOn: $model.showProtected) {
+                Text("Show Protected Items", comment: "View menu toggle: show rows DevSweep never touches (settings, credentials, tools).")
+            }
+            .disabled(!listMode)
+            Divider()
+            LanguageMenu()
+                .disabled(model.cleaning)
+        }
+
+        CommandMenu(Text("Clean", comment: "Menu bar menu with the cleanup actions.")) {
+            Button {
+                model.requestTrash()
+            } label: {
+                Text("Move to Trash…", comment: "Menu item: opens the confirmation sheet for the selected items.")
+            }
+            .keyboardShortcut(.delete, modifiers: .command)
+            // ⌘⌫ in the search field deletes text, not files.
+            .disabled(model.selected.isEmpty || model.cleaning || model.searchFocused)
+
+            Button {
+                model.undoLastClean()
+            } label: {
+                Text("Put Back Last Cleanup", comment: "Menu item: restores the items of the last move from the Trash.")
+            }
+            .keyboardShortcut("z", modifiers: [.command, .option])
+            .disabled((model.lastReport?.moved ?? 0) == 0 || model.cleaning || model.scanning)
+
+            Button("Open Trash") { NSWorkspace.shared.open(SafetyGuard.trash) }
+
+            // Cleanups only the owning tool can perform. Everything above this
+            // line goes to the Trash; nothing below it does.
+            if !model.pruneTools.isEmpty {
+                Divider()
+                Section("Run a tool's own cleanup") {
+                    ForEach(model.pruneTools) { tool in
+                        Button { model.pendingPrune = tool } label: { Text(verbatim: tool.menuLabel) }
+                    }
+                }
+                .disabled(model.audience != .developer || model.scanning || model.cleaning)
+            }
+        }
+    }
+}

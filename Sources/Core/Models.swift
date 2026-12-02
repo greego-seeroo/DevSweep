@@ -47,6 +47,27 @@ enum SafetyTag: Int, Comparable, CaseIterable {
         }
     }
 
+    /// The explainer for a tag in a given mode. Safe and Review mean
+    /// different things in Large Files, where nothing rebuilds your files.
+    func blurb(for audience: Audience) -> String {
+        switch (self, audience) {
+        case (.safe, .files):
+            return String(localized: "Leftovers such as older installers and unfinished downloads.",
+                          comment: "Explainer under the Safe heading in Large Files mode.")
+        case (.review, .files):
+            return String(localized: "Your own files. Nothing brings them back once the Trash is emptied, so open one before you tick it.",
+                          comment: "Explainer under the Review heading in Large Files mode.")
+        case (.safe, .everyday):
+            return String(localized: "Temporary files apps recreate on their own.",
+                          comment: "Explainer under the Safe heading in System Data mode.")
+        case (.review, .everyday):
+            return String(localized: "Apps rebuild these, but you may have to sign in again or wait for a download.",
+                          comment: "Explainer under the Review heading in System Data mode.")
+        default:
+            return blurb
+        }
+    }
+
     static func < (a: SafetyTag, b: SafetyTag) -> Bool { a.rawValue < b.rawValue }
 }
 
@@ -78,10 +99,22 @@ struct ScanItem: Identifiable, Hashable {
 
 struct ScanGroup: Identifiable {
     var id: String { name }
+    /// Stable key: identifies the group in the scan cache and the collapsed set.
     let name: String
     var items: [ScanItem]
+    /// A heading to show instead of the translated `name` — a product name
+    /// found on disk ("ZotulaAgent"), never translated. Optional so cached
+    /// scans written before it existed still load.
+    var title: String? = nil
+    /// One line under the heading ("24 installers · newest 0.15.2").
+    var subtitle: String? = nil
 
     var totalBytes: Int64 { items.reduce(0) { $0 + $1.totalBytes } }
+
+    /// The same group with other rows, keeping its heading.
+    func with(items: [ScanItem]) -> ScanGroup {
+        ScanGroup(name: name, items: items, title: title, subtitle: subtitle)
+    }
 }
 
 extension Array where Element == ScanGroup {
@@ -101,7 +134,13 @@ extension Array where Element == ScanGroup {
                 if item.totalBytes == 0 && item.tag != .never { return nil }
                 return item
             }
-            return items.isEmpty ? nil : ScanGroup(name: group.name, items: items)
+            guard !items.isEmpty else { return nil }
+            // A product that lost a build: recount it and re-pick its newest,
+            // so the last build left is never offered as an "older" one.
+            if items.count != group.items.count && group.name.hasPrefix("installer:") {
+                return Scanner.refreshProduct(group.with(items: items))
+            }
+            return group.with(items: items)
         }
     }
 
@@ -123,7 +162,9 @@ extension Array where Element == ScanGroup {
             if let newer = fresh.first(where: { $0.name == group.name }) {
                 items.append(contentsOf: newer.items.filter { !have.contains($0.id) })
             }
-            return ScanGroup(name: group.name, items: items)
+            // The fresh scan's heading wins: its subtitle counts the new rows.
+            let heading = fresh.first(where: { $0.name == group.name }) ?? group
+            return heading.with(items: items)
         }
         result.append(contentsOf: fresh.filter { !seenGroups.contains($0.name) })
         return result
@@ -166,8 +207,8 @@ enum ScanCache {
         directory.appendingPathComponent("lastScan-\(audience.rawValue).json")
     }
 
-    static func save(_ groups: [ScanGroup], audience: Audience, in directory: URL = directory) {
-        let snapshot = Snapshot(schema: schema, audience: audience.rawValue, date: Date(), groups: groups)
+    static func save(_ groups: [ScanGroup], audience: Audience, date: Date = Date(), in directory: URL = directory) {
+        let snapshot = Snapshot(schema: schema, audience: audience.rawValue, date: date, groups: groups)
         guard let data = try? JSONEncoder().encode(snapshot) else { return }
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try? data.write(to: file(for: audience, in: directory), options: .atomic)
@@ -194,6 +235,57 @@ enum ScanCache {
 
     static func clear(audience: Audience, in directory: URL = directory) {
         try? FileManager.default.removeItem(at: file(for: audience, in: directory))
+    }
+
+    // The storage dashboard's last measurement, so Overview opens with numbers.
+
+    /// Bumped whenever the storage categories change: a measurement filed under
+    /// old category keys would show them raw.
+    static let storageSchema = 3
+
+    private struct StorageSnapshot: Codable {
+        var schema: Int
+        let date: Date
+        let breakdown: StorageBreakdown
+    }
+
+    static func storageFile(in directory: URL) -> URL {
+        directory.appendingPathComponent("lastStorage.json")
+    }
+
+    static func saveStorage(_ breakdown: StorageBreakdown, in directory: URL = directory) {
+        let snapshot = StorageSnapshot(schema: storageSchema, date: Date(), breakdown: breakdown)
+        guard let data = try? JSONEncoder().encode(snapshot) else { return }
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try? data.write(to: storageFile(in: directory), options: .atomic)
+    }
+
+    static func loadStorage(in directory: URL = directory) -> (breakdown: StorageBreakdown, date: Date)? {
+        guard let data = try? Data(contentsOf: storageFile(in: directory)),
+              let snapshot = try? JSONDecoder().decode(StorageSnapshot.self, from: data),
+              snapshot.schema == storageSchema
+        else { return nil }
+        return (snapshot.breakdown, snapshot.date)
+    }
+}
+
+/// What a tab found the last time it scanned, for the Overview's cards.
+struct CleanupSummary: Equatable {
+    /// Everything the tab offers (Safe and Review).
+    let bytes: Int64
+    /// The part tagged Safe.
+    let safe: Int64
+    let date: Date
+
+    init(bytes: Int64, safe: Int64, date: Date) {
+        self.bytes = bytes; self.safe = safe; self.date = date
+    }
+
+    init(groups: [ScanGroup], date: Date) {
+        let items = groups.flatMap(\.items).filter { $0.tag != .never }
+        bytes = items.reduce(0) { $0 + $1.totalBytes }
+        safe = items.filter { $0.tag == .safe }.reduce(0) { $0 + $1.totalBytes }
+        self.date = date
     }
 }
 

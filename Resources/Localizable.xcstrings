@@ -36,31 +36,66 @@
         }
       }
     },
-    "%@ already in the Trash": {
-      "comment": "Disk gauge caption. %@ is the size of the Trash's contents.",
+    "%@  ·  Last opened %@": {
+      "comment": "Row subtitle in Large Files mode. %1$@ is the folder the file is in, %2$@ the date it was last opened. Keep the separator.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bereits im Papierkorb"
+            "value": "%1$@  ·  Zuletzt geöffnet %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@  ·  Last opened %2$@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ya en la Papelera"
+            "value": "%1$@  ·  Abierto por última vez %2$@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ déjà dans la Corbeille"
+            "value": "%1$@  ·  Dernière ouverture %2$@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ はすでにゴミ箱にあります"
+            "value": "%1$@  ·  最終オープン %2$@"
+          }
+        }
+      }
+    },
+    "%@ available": {
+      "comment": "Overview headline. %@ is the free space on the disk.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ verfügbar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ disponibles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ disponibles"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 使用可能"
           }
         }
       }
@@ -131,6 +166,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ の空き（合計 %@）。%@"
+          }
+        }
+      }
+    },
+    "%@ more in your own large files": {
+      "comment": "Overview Large Files card: the user's own big files, tagged Review. %@ is a size.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ weitere in Ihren eigenen großen Dateien"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ más en tus propios archivos grandes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de plus dans vos propres fichiers volumineux"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかに自分の大きなファイルが %@"
+          }
+        }
+      }
+    },
+    "%@ of it is leftovers": {
+      "comment": "Second caption in Large Files mode. %@ is the size of old installers and unfinished downloads.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ davon sind Überbleibsel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De ese total, %@ son restos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dont %@ de fichiers résiduels"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "うち %@ は不要な残りファイル"
+          }
+        }
+      }
+    },
+    "%@ of it is safe to remove": {
+      "comment": "Overview card: the Safe part of what a tab found. %@ is a size.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ davon lassen sich sicher entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De ese total, %@ se puede eliminar sin riesgo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dont %@ peuvent être supprimés sans risque"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "うち %@ は安全に削除できます"
           }
         }
       }
@@ -222,6 +344,41 @@
         }
       }
     },
+    "%@ used of %@": {
+      "comment": "Storage breakdown summary. %1$@ used size, %2$@ disk size.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ von %2$@ belegt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ used of %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ usados de %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ utilisés sur %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ 中 %1$@ 使用"
+          }
+        }
+      }
+    },
     "%@ used, %@ free.": {
       "comment": "Tooltip on the disk gauge. %1$@ used size, %2$@ free size.",
       "localizations": {
@@ -281,6 +438,130 @@
           "stringUnit": {
             "state": "translated",
             "value": "ゴミ箱を空にすると %@ が解放されます。それまでは以下のすべてを元に戻せます。"
+          }
+        }
+      }
+    },
+    "%@, %@, %@": {
+      "comment": "VoiceOver label of a row: %1$@ title, %2$@ size, %3$@ safety tag.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@, %2$@, %3$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@, %3$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@, %3$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@、%2$@、%3$@"
+          }
+        }
+      }
+    },
+    "%@, %@, %@, %lld items": {
+      "comment": "VoiceOver label of a container row: %1$@ title, %2$@ size, %3$@ safety tag, %4$lld number of child rows.",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%@, %@, %@, %lld Objekt"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%@, %@, %@, %lld Objekte"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%@, %@, %@, %lld item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%@, %@, %@, %lld items"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@, %2$@, %3$@, %4$lld ítem"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@, %2$@, %3$@, %4$lld ítems"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@, %2$@, %3$@, %4$lld élément"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@, %2$@, %3$@, %4$lld éléments"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@、%2$@、%3$@、%4$lld 項目"
+                }
+              }
+            }
           }
         }
       }
@@ -527,6 +808,95 @@
         }
       }
     },
+    "%lld installers  ·  newest %@": {
+      "comment": "Line under a product heading in Large Files mode. %1$lld is how many installer files (.pkg/.dmg) of the product were found, %2$@ the newest version number or file name. Keep the separator.",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Installationsprogramm  ·  neueste: %@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Installationsprogramme  ·  neueste: %@"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld installer  ·  newest %@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld installers  ·  newest %@"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld instalador  ·  más reciente: %2$@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld instaladores  ·  más reciente: %2$@"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld installateur  ·  le plus récent : %2$@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld installateurs  ·  le plus récent : %2$@"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "インストーラ %1$lld 個  ·  最新 %2$@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld items": {
       "comment": "Under a collapsed container row: how many child rows it holds.",
       "localizations": {
@@ -705,31 +1075,120 @@
         }
       }
     },
-    "**Developer** digs through toolchains and build output — the sawdust above.\n\n**System Data** is for everyone: app caches, old logs and forgotten iPhone backups — the mystery bulk that Settings lumps under “System Data”.\n\nSwitch between them any time with the tabs at the top.": {
-      "comment": "Welcome sheet, page 3 story. The bold words are the two mode tab names and must match their translations; 'System Data' is the term macOS System Settings uses. Markdown; keep blank lines between paragraphs.",
+    "%lld of these are tagged **Review**: your own files. Nothing re-creates them; once the Trash is emptied they are gone.": {
+      "comment": "Confirmation sheet warning in Large Files mode. %lld is the number of Review items; the bold word must match the Review badge.",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld davon ist als **Prüfen** markiert: Ihre eigene Datei. Sie wird nicht neu erstellt; sobald der Papierkorb entleert ist, ist sie endgültig gelöscht."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld davon sind als **Prüfen** markiert: Ihre eigenen Dateien. Sie werden nicht neu erstellt; sobald der Papierkorb entleert ist, sind sie endgültig gelöscht."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld of these is tagged **Review**: your own file. Nothing re-creates it; once the Trash is emptied it is gone."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld of these are tagged **Review**: your own files. Nothing re-creates them; once the Trash is emptied they are gone."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld de ellos está marcado como **Revisar**: es un archivo tuyo. Nada lo vuelve a crear; cuando se vacíe la Papelera, desaparecerá."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld de ellos están marcados como **Revisar**: son archivos tuyos. Nada los vuelve a crear; cuando se vacíe la Papelera, desaparecerán."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld de ces éléments est marqué **À vérifier** : il s’agit de l’un de vos propres fichiers. Rien ne le recrée ; une fois la Corbeille vidée, il sera définitivement perdu."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld de ces éléments sont marqués **À vérifier** : il s’agit de vos propres fichiers. Rien ne les recrée ; une fois la Corbeille vidée, ils seront définitivement perdus."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "このうち %lld 項目は**要確認**タグの付いたあなた自身のファイルです。再作成されることはなく、ゴミ箱を空にすると完全に失われます。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "**Overview** shows where your space went — macOS, apps, your files and System Data.\n\n**Developer** digs through toolchains and build output. **System Data** finds app caches, old logs and forgotten iPhone backups. **Large Files** finds old installers, unfinished downloads and the biggest files in your folders.\n\nSwitch between them with the tabs at the top of the window.": {
+      "comment": "Welcome sheet, page 3 story. The bold words are the four tab names and must match their translations; 'System Data' is the term macOS System Settings uses. Markdown; keep blank lines between paragraphs.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "**Entwickler** durchsucht Toolchains und Build-Ausgaben — die Sägespäne von oben.\n\n**Systemdaten** ist für alle: App-Caches, alte Protokolle und vergessene iPhone-Backups — die rätselhafte Masse, die die Systemeinstellungen unter „Systemdaten“ zusammenfassen.\n\nWechseln Sie jederzeit mit den Tabs oben zwischen beiden."
+            "value": "**Übersicht** zeigt, wo Ihr Speicherplatz geblieben ist — macOS, Apps, Ihre Dateien und Systemdaten.\n\n**Entwickler** durchforstet Toolchains und Build-Ausgaben. **Systemdaten** findet App-Caches, alte Protokolle und vergessene iPhone-Backups. **Große Dateien** findet alte Installationsprogramme, unvollständige Downloads und die größten Dateien in Ihren Ordnern.\n\nWechseln Sie über die Tabs oben im Fenster zwischen den Ansichten."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "**Desarrollador** rebusca entre cadenas de herramientas y resultados de compilación: el serrín de antes.\n\n**Datos del sistema** es para todo el mundo: cachés de apps, registros antiguos y copias de seguridad del iPhone olvidadas, ese bulto misterioso que Ajustes agrupa bajo “Datos del sistema”.\n\nCambia entre ambos cuando quieras con las pestañas de arriba."
+            "value": "**Resumen** muestra qué ocupa el espacio de tu disco: macOS, apps, tus archivos y Datos del sistema.\n\n**Desarrollador** rebusca entre herramientas de desarrollo y resultados de compilación. **Datos del sistema** encuentra cachés de apps, registros antiguos y copias de seguridad olvidadas del iPhone. **Archivos grandes** encuentra instaladores antiguos, descargas sin terminar y los archivos más grandes de tus carpetas.\n\nCambia entre ellas con las pestañas de la parte superior de la ventana."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "**Développeur** fouille les chaînes d’outils et les sorties de compilation — la sciure évoquée plus haut.\n\n**Données système** s’adresse à tout le monde : caches d’apps, anciens journaux et sauvegardes d’iPhone oubliées — cette masse mystérieuse que Réglages Système range sous « Données système ».\n\nPassez de l’un à l’autre à tout moment grâce aux onglets en haut de la fenêtre."
+            "value": "**Vue d’ensemble** montre où est passé votre espace — macOS, les apps, vos fichiers et les Données système.\n\n**Développeur** fouille dans les chaînes d’outils et les sorties de compilation. **Données système** trouve les caches d’apps, les anciens journaux et les sauvegardes d’iPhone oubliées. **Fichiers volumineux** trouve les anciens installateurs, les téléchargements inachevés et les plus gros fichiers de vos dossiers.\n\nPassez de l’une à l’autre avec les onglets en haut de la fenêtre."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "**開発者**はツールチェーンとビルド出力 — 先ほどのおがくず — を掘り下げます。\n\n**システムデータ**は誰にでも役立ちます。アプリのキャッシュ、古いログ、忘れられたiPhoneのバックアップなど、「システム設定」が「システムデータ」としてまとめている正体不明の大きな塊です。\n\n上部のタブでいつでも切り替えられます。"
+            "value": "**概要**では、macOS、アプリ、ファイル、システムデータなど、ディスク容量が何に使われているかを確認できます。\n\n**開発者**ではツールチェーンやビルド出力を調べます。**システムデータ**ではアプリのキャッシュ、古いログ、忘れていたiPhoneのバックアップを見つけます。**大きなファイル**では古いインストーラ、未完了のダウンロード、フォルダ内の特に大きなファイルを見つけます。\n\nウインドウ上部のタブで切り替えられます。"
           }
         }
       }
@@ -822,6 +1281,99 @@
         }
       }
     },
+    "<%@": {
+      "comment": "Overview legend: a share below one percent. %@ is '1%' formatted for the locale.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<%@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<%@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<%@"
+          }
+        }
+      }
+    },
+    "A download that never finished. It cannot be opened; download it again if you still want it.  ·  %@": {
+      "comment": "Row subtitle for an unfinished browser download (.crdownload, .part…). %@ is the folder and last-opened text. Keep the separator.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Download, der nie fertig wurde. Er lässt sich nicht öffnen; lade ihn erneut, wenn du ihn noch brauchst.  ·  %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una descarga que nunca terminó. No se puede abrir; vuelve a descargarla si aún la necesitas.  ·  %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un téléchargement qui n’a jamais abouti. Il ne peut pas être ouvert ; téléchargez-le à nouveau si vous en avez encore besoin.  ·  %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了しなかったダウンロードです。開くことはできません。まだ必要なら、もう一度ダウンロードしてください。  ·  %@"
+          }
+        }
+      }
+    },
+    "A newer version, %@, is in the same folder.  ·  %@": {
+      "comment": "Row subtitle for an older copy of a file. %1$@ is the newer file's name, %2$@ the folder and last-opened text. Keep the separator.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine neuere Version, %1$@, liegt im selben Ordner.  ·  %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "A newer version, %1$@, is in the same folder.  ·  %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay una versión más reciente, %1$@, en la misma carpeta.  ·  %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une version plus récente, %1$@, se trouve dans le même dossier.  ·  %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しいバージョン（%1$@）が同じフォルダにあります。  ·  %2$@"
+          }
+        }
+      }
+    },
     "A shared dumping ground for many tools. Mostly disposable, but read the child rows — some tools keep state here. Anything DevSweep already knows about is listed under its own heading instead.": {
       "localizations": {
         "de": {
@@ -875,6 +1427,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "AI・MLモデル"
+          }
+        }
+      }
+    },
+    "AI models": {
+      "comment": "Group heading in Large Files mode: downloaded machine-learning model files (.gguf, .safetensors…).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI-Modelle"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelos de IA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modèles d’IA"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI モデル"
           }
         }
       }
@@ -1279,6 +1860,64 @@
         }
       }
     },
+    "App caches, logs and iPhone backups live in the Library inside your **Home folder**. Add it to let DevSweep find them — you can still remove it later.": {
+      "comment": "Empty state in System Data mode when granted folders held no caches. Markdown bold.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Caches, Protokolle und iPhone-Backups liegen in der Library in Ihrem **Benutzerordner**. Fügen Sie ihn hinzu, damit DevSweep sie findet — Sie können ihn später wieder entfernen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las cachés de apps, los registros y las copias de seguridad del iPhone están en la Biblioteca de tu **carpeta de inicio**. Añádela para que DevSweep pueda encontrarlos; podrás quitarla más adelante."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les caches d’apps, les journaux et les sauvegardes d’iPhone se trouvent dans la Bibliothèque de votre **dossier de départ**. Ajoutez-le pour que DevSweep puisse les trouver — vous pourrez toujours le retirer plus tard."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリのキャッシュ、ログ、iPhoneのバックアップは**ホームフォルダ**内のライブラリにあります。ホームフォルダを追加すると、DevSweepでそれらを見つけられるようになります。あとで取り除くこともできます。"
+          }
+        }
+      }
+    },
+    "App caches, logs and old iPhone and iPad backups.": {
+      "comment": "Overview card text for the System Data tab.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Caches, Protokolle und alte iPhone- und iPad-Backups."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cachés de apps, registros y copias de seguridad antiguas de iPhone y iPad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches d’apps, journaux et anciennes sauvegardes d’iPhone et d’iPad."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリのキャッシュ、ログ、古いiPhone・iPadのバックアップ。"
+          }
+        }
+      }
+    },
     "App logs": {
       "localizations": {
         "de": {
@@ -1303,6 +1942,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "アプリのログ"
+          }
+        }
+      }
+    },
+    "Applications": {
+      "comment": "Storage breakdown slice: apps in /Applications and ~/Applications.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programme"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applications"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリケーション"
+          }
+        }
+      }
+    },
+    "Apps": {
+      "comment": "Overview section heading: installed apps by size.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ"
+          }
+        }
+      }
+    },
+    "Apps rebuild these, but you may have to sign in again or wait for a download.": {
+      "comment": "Explainer under the Review heading in System Data mode.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps erstellen diese neu, aber Sie müssen sich möglicherweise erneut anmelden oder auf einen Download warten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las apps vuelven a generarlos, pero puede que tengas que volver a iniciar sesión o esperar a que se complete una descarga."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les apps les recréent, mais vous devrez peut-être vous reconnecter ou attendre un téléchargement."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリによって再作成されますが、再度サインインしたり、ダウンロードの完了を待ったりする必要がある場合があります。"
           }
         }
       }
@@ -1419,6 +2145,35 @@
         }
       }
     },
+    "Audio": {
+      "comment": "Group heading in Large Files mode: sound and music files.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオ"
+          }
+        }
+      }
+    },
     "Auto-fetched type definitions for editors. Re-downloaded on demand.": {
       "localizations": {
         "de": {
@@ -1443,6 +2198,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "エディタ用に自動取得された型定義です。必要に応じて再ダウンロードされます。"
+          }
+        }
+      }
+    },
+    "Available": {
+      "comment": "Overview legend: free disk space.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verfügbar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponible"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用可能"
+          }
+        }
+      }
+    },
+    "Available space includes %@ that macOS frees by itself when it needs room.": {
+      "comment": "Overview note about purgeable space. %@ is its size.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der verfügbare Speicherplatz umfasst %@, die macOS bei Bedarf automatisch freigibt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El espacio disponible incluye %@ que macOS libera automáticamente cuando lo necesita."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’espace disponible comprend %@ que macOS libère de lui-même lorsqu’il a besoin de place."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用可能な容量には、macOSが必要に応じて自動的に解放する %@ が含まれます。"
+          }
+        }
+      }
+    },
+    "Available when the current scan finishes.": {
+      "comment": "Settings: why the folder buttons are disabled while a scan runs.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verfügbar, sobald der aktuelle Scan abgeschlossen ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponible cuando termine el análisis actual."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponible à la fin de l’analyse en cours."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在のスキャンが終了すると使用できるようになります。"
           }
         }
       }
@@ -1472,6 +2314,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "戻る"
+          }
+        }
+      }
+    },
+    "Backups of iPhones and iPads made by Finder. The System Data tab lists old ones.": {
+      "comment": "Explanation of the iOS Files storage slice.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vom Finder erstellte Backups von iPhones und iPads. Der Tab „Systemdaten“ listet alte Backups auf."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copias de seguridad de iPhone y iPad realizadas con el Finder. La pestaña Datos del sistema muestra las antiguas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegardes d’iPhone et d’iPad effectuées par le Finder. L’onglet Données système affiche les anciennes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finderで作成したiPhoneとiPadのバックアップ。古いものは「システムデータ」タブに表示されます。"
+          }
+        }
+      }
+    },
+    "Big files, old installers and unfinished downloads in your folders.": {
+      "comment": "Overview card text for the Large Files tab.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Große Dateien, alte Installationsprogramme und unvollständige Downloads in Ihren Ordnern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos grandes, instaladores antiguos y descargas sin terminar en tus carpetas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gros fichiers, anciens installateurs et téléchargements inachevés dans vos dossiers."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダ内の大きなファイル、古いインストーラ、未完了のダウンロード。"
           }
         }
       }
@@ -1585,6 +2485,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "ビルド中間ファイル、インデックス、モジュールキャッシュで、プロジェクトごとに1フォルダです。Xcodeは必要なものを再構築します。ほとんどの場合、これが最大の節約になります。"
+          }
+        }
+      }
+    },
+    "Build output and caches from Xcode, Android, Node, Python and other tools.": {
+      "comment": "Overview card text for the Developer tab.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build-Ausgaben und Caches von Xcode, Android, Node, Python und anderen Tools."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resultados de compilación y cachés de Xcode, Android, Node, Python y otras herramientas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorties de compilation et caches de Xcode, Android, Node, Python et d’autres outils."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xcode、Android、Node、Pythonなどのツールのビルド出力とキャッシュ。"
           }
         }
       }
@@ -2066,6 +2995,35 @@
         }
       }
     },
+    "Caches, logs and data apps keep in your Library (the Android SDK too), swap files, local Time Machine snapshots and anything DevSweep is not allowed to read. The System Data tab finds what can be cleaned.": {
+      "comment": "Explanation of the System Data storage slice. 'System Data' must match the mode tab name.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches, Protokolle und Daten, die Apps in Ihrer Library ablegen (auch das Android SDK), Auslagerungsdateien, lokale Time Machine-Schnappschüsse und alles, was DevSweep nicht lesen darf. Der Tab „Systemdaten“ findet, was sich bereinigen lässt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cachés, registros y datos que las apps guardan en tu Biblioteca (también el SDK de Android), archivos de intercambio, instantáneas locales de Time Machine y todo lo que DevSweep no tiene permiso para leer. La pestaña Datos del sistema encuentra lo que se puede limpiar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches, journaux et données que les apps conservent dans votre Bibliothèque (y compris le SDK Android), fichiers d’échange, instantanés locaux Time Machine et tout ce que DevSweep n’est pas autorisé à lire. L’onglet Données système trouve ce qui peut être nettoyé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリがライブラリに保存するキャッシュ、ログ、データ（Android SDKも含む）、スワップファイル、Time Machineのローカルスナップショット、およびDevSweepに読み取りが許可されていないすべてのもの。クリーンアップできるものは「システムデータ」タブで見つかります。"
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "de": {
@@ -2090,6 +3048,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "キャンセル"
+          }
+        }
+      }
+    },
+    "Cannot be selected": {
+      "comment": "VoiceOver value of a row with nothing removable.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht auswählbar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede seleccionar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne peut pas être sélectionné"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択できません"
           }
         }
       }
@@ -2245,10 +3232,10 @@
             "value": "Wählen Sie Ihre Sprache"
           }
         },
-        "ja": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "言語を選択"
+            "value": "Elige tu idioma"
           }
         },
         "fr": {
@@ -2257,10 +3244,10 @@
             "value": "Choisissez votre langue"
           }
         },
-        "es": {
+        "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elige tu idioma"
+            "value": "言語を選択"
           }
         }
       }
@@ -2296,6 +3283,35 @@
         }
       }
     },
+    "Clean": {
+      "comment": "Menu bar menu with the cleanup actions.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereinigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpiar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nettoyer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリーンアップ"
+          }
+        }
+      }
+    },
     "Cleanup finished": {
       "comment": "Alert title after a prune tool (Docker, Homebrew…) has run.",
       "localizations": {
@@ -2325,8 +3341,37 @@
         }
       }
     },
+    "Cleanup finished with problems": {
+      "comment": "VoiceOver name of the banner after a move where some items could not be moved.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereinigung mit Problemen abgeschlossen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpieza terminada con problemas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nettoyage terminé avec des problèmes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリーンアップは完了しましたが、問題が発生しました"
+          }
+        }
+      }
+    },
     "Clear": {
-      "comment": "Footer link: clears the selection.",
+      "comment": "Footer button: clears the selection.",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -2578,31 +3623,31 @@
         }
       }
     },
-    "Collapse %@": {
-      "comment": "Accessibility label of a row's disclosure chevron. %@ is the row title.",
+    "Collapse": {
+      "comment": "VoiceOver action on a container row: hides its child rows.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ einklappen"
+            "value": "Einklappen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contraer %@"
+            "value": "Contraer"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réduire %@"
+            "value": "Réduire"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@を折りたたむ"
+            "value": "折りたたむ"
           }
         }
       }
@@ -2631,6 +3676,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "すべてのグループを折りたたむ"
+          }
+        }
+      }
+    },
+    "Collapsed": {
+      "comment": "Accessibility value of a folded group heading.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eingeklappt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraído"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réduit"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "折りたたまれています"
           }
         }
       }
@@ -2855,6 +3929,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Composerキャッシュ（XDG）"
+          }
+        }
+      }
+    },
+    "Compressed archives": {
+      "comment": "Group heading in Large Files mode: .zip, .tar.gz, .7z and similar compressed archives.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komprimierte Archive"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos comprimidos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archives compressées"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圧縮アーカイブ"
           }
         }
       }
@@ -3507,6 +4610,35 @@
         }
       }
     },
+    "Deselect all in this group": {
+      "comment": "Group heading context menu: unticks every row of the group.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auswahl in dieser Gruppe aufheben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deseleccionar todo en este grupo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout désélectionner dans ce groupe"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このグループの選択をすべて解除"
+          }
+        }
+      }
+    },
     "DevSweep already scans your whole home folder for build output. Pick a folder you would rather it left alone.": {
       "comment": "Folder picker message for excluding a folder.",
       "localizations": {
@@ -3561,6 +4693,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "DevSweepはApp Store向けにサンドボックス化されているため、許可された場所しか見ません。ピッカーで**家のアイコンとあなたのユーザ名**が付いたフォルダを選択してください — その1回の許可ですべてのキャッシュを対象にできます。もっと小さいフォルダを許可することもできますが、結果は部分的なものになります。"
+          }
+        }
+      }
+    },
+    "DevSweep moved %@ to the Trash. Your disk gets it back when you empty the Trash.": {
+      "comment": "Footer when macOS does not let DevSweep look inside the Trash. %@ is what DevSweep itself moved there.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DevSweep hat %@ in den Papierkorb gelegt. Der Speicherplatz wird frei, wenn Sie den Papierkorb entleeren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DevSweep ha trasladado %@ a la Papelera. Recuperarás ese espacio en el disco cuando vacíes la Papelera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DevSweep a placé %@ dans la Corbeille. Votre disque récupérera cet espace lorsque vous viderez la Corbeille."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DevSweepは %@ をゴミ箱に移動しました。ゴミ箱を空にするとその分の空き容量が戻ります。"
           }
         }
       }
@@ -3652,31 +4813,31 @@
         }
       }
     },
-    "DevSweep restarts in the language you pick and brings you right back here. You can change it any time with the Language button at the top of the window.": {
+    "DevSweep restarts in the language you pick and brings you right back here. You can change it any time in DevSweep ▸ Settings or View ▸ Language.": {
       "comment": "Welcome sheet, first page text under the language choice.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "DevSweep startet in der gewählten Sprache neu und bringt Sie direkt hierher zurück. Sie können sie jederzeit über die Taste „Sprache“ oben im Fenster ändern."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "選んだ言語でDevSweepが再起動し、すぐにこの画面に戻ります。ウインドウ上部の「言語」ボタンでいつでも変更できます。"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DevSweep redémarre dans la langue choisie et vous ramène directement ici. Vous pourrez la changer à tout moment avec le bouton Langue en haut de la fenêtre."
+            "value": "DevSweep startet in der gewählten Sprache neu und bringt Sie direkt hierher zurück. Sie können sie jederzeit unter DevSweep ▸ Einstellungen oder Darstellung ▸ Sprache ändern."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "DevSweep se reinicia en el idioma que elijas y te trae de vuelta aquí. Puedes cambiarlo en cualquier momento con el botón Idioma en la parte superior de la ventana."
+            "value": "DevSweep se reinicia en el idioma que elijas y te devuelve directamente aquí. Puedes cambiarlo en cualquier momento en DevSweep ▸ Ajustes o Visualización ▸ Idioma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DevSweep redémarre dans la langue choisie et vous ramène directement ici. Vous pouvez la modifier à tout moment dans DevSweep ▸ Réglages ou Présentation ▸ Langue."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DevSweepは選択した言語で再起動し、すぐにこの画面に戻ります。言語はいつでも「DevSweep ▸ 設定」または「表示 ▸ 言語」で変更できます。"
           }
         }
       }
@@ -3711,7 +4872,7 @@
       }
     },
     "Developer": {
-      "comment": "Mode tab: the scan for developer toolchains and build output. Keep short.",
+      "comment": "Mode tab: the scan for developer toolchains and build output. Keep short.\nStorage slice, as in macOS Storage settings: Xcode's data — simulators, device support files, archives, DerivedData.",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -3764,35 +4925,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "開発者向けのキャッシュは**ホームフォルダ**の下にあります（Xcode、npm、Gradleなど）。DevSweepに検出させるにはホームフォルダを追加してください — 後から削除することもできます。"
-          }
-        }
-      }
-    },
-    "Developer: toolchains, caches and build output. System Data: app caches, logs and device backups.": {
-      "comment": "Tooltip on the mode tabs. 'Developer' and 'System Data' must match the tab names.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entwickler: Toolchains, Caches und Build-Ausgaben. Systemdaten: App-Caches, Protokolle und Geräte-Backups."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desarrollador: cadenas de herramientas, cachés y resultados de compilación. Datos del sistema: cachés de apps, registros y copias de seguridad de dispositivos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Développeur : chaînes d’outils, caches et sorties de compilation. Données système : caches d’apps, journaux et sauvegardes d’appareils."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開発者：ツールチェーン、キャッシュ、ビルド出力。システムデータ：アプリのキャッシュ、ログ、デバイスのバックアップ。"
           }
         }
       }
@@ -3910,6 +5042,35 @@
         }
       }
     },
+    "Disk usage chart": {
+      "comment": "Accessibility label of the Overview's storage bar.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagramm der Festplattenbelegung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gráfico de uso del disco"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphique d’utilisation du disque"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ディスク使用状況のグラフ"
+          }
+        }
+      }
+    },
     "Dismiss": {
       "localizations": {
         "de": {
@@ -3991,6 +5152,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "ドキュメントキャッシュ"
+          }
+        }
+      }
+    },
+    "Documents": {
+      "comment": "Group heading in Large Files mode: PDFs, presentations and office documents.\nStorage slice, as in macOS Storage settings: your own files anywhere in the home folder — Documents, Desktop, Downloads, projects and hidden tool folders.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokumente"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documentos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documents"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書類"
           }
         }
       }
@@ -4836,6 +6026,35 @@
         }
       }
     },
+    "Empty": {
+      "comment": "Overview Trash card: the Trash holds nothing.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vacía"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vide"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空"
+          }
+        }
+      }
+    },
     "Emulator system images": {
       "localizations": {
         "de": {
@@ -5005,6 +6224,35 @@
         }
       }
     },
+    "Everything else in your Home folder: Documents, Desktop, Downloads, your projects and hidden tool folders such as .gradle. The Large Files tab finds big files and old installers; the Developer tab finds tool caches.": {
+      "comment": "Explanation of the Documents storage slice, which follows macOS Storage settings. 'Large Files' and 'Developer' must match the tab names.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles andere in Ihrem Benutzerordner: Dokumente, Schreibtisch, Downloads, Ihre Projekte und versteckte Tool-Ordner wie .gradle. Der Tab „Große Dateien“ findet große Dateien und alte Installationsprogramme; der Tab „Entwickler“ findet Tool-Caches."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo lo demás de tu carpeta de inicio: Documentos, Escritorio, Descargas, tus proyectos y carpetas ocultas de herramientas como .gradle. La pestaña Archivos grandes encuentra archivos grandes e instaladores antiguos; la pestaña Desarrollador encuentra las cachés de herramientas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout le reste de votre dossier de départ : Documents, Bureau, Téléchargements, vos projets et les dossiers d’outils masqués comme .gradle. L’onglet Fichiers volumineux trouve les gros fichiers et les anciens installateurs ; l’onglet Développeur trouve les caches d’outils."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホームフォルダ内のその他すべて: 書類、デスクトップ、ダウンロード、プロジェクト、.gradleなどの隠しツールフォルダ。大きなファイルと古いインストーラは「大きなファイル」タブで、ツールのキャッシュは「開発者」タブで見つかります。"
+          }
+        }
+      }
+    },
     "Everything is moved to the Trash, never deleted outright. Nothing is gone until you empty it.": {
       "localizations": {
         "de": {
@@ -5090,31 +6338,60 @@
         }
       }
     },
-    "Expand %@": {
-      "comment": "Accessibility label of a row's disclosure chevron. %@ is the row title.",
+    "Excluded folders": {
+      "comment": "Settings section heading: folders the Developer scan leaves alone.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ausklappen"
+            "value": "Ausgeschlossene Ordner"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Expandir %@"
+            "value": "Carpetas excluidas"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Développer %@"
+            "value": "Dossiers exclus"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@を展開"
+            "value": "除外したフォルダ"
+          }
+        }
+      }
+    },
+    "Expand": {
+      "comment": "VoiceOver action on a container row: shows its child rows.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausklappen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expandir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Développer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "展開する"
           }
         }
       }
@@ -5143,6 +6420,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "すべてのグループを展開"
+          }
+        }
+      }
+    },
+    "Expanded": {
+      "comment": "Accessibility value of an open group heading.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgeklappt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expandido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Développé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "展開されています"
           }
         }
       }
@@ -5370,6 +6676,153 @@
           "stringUnit": {
             "state": "translated",
             "value": "システムの言語に合わせますか？"
+          }
+        }
+      }
+    },
+    "Found %@": {
+      "comment": "Overview card: when the tab last scanned. %@ is a relative time such as 'yesterday'.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gescannt: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analizado %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière analyse : %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終スキャン: %@"
+          }
+        }
+      }
+    },
+    "Found %lld large or leftover files.": {
+      "comment": "Status after a Large Files scan. %lld is the number of files found: big files, old installers, unfinished downloads.",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld große oder übrig gebliebene Datei gefunden."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld große oder übrig gebliebene Dateien gefunden."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Found %lld large or leftover file."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Found %lld large or leftover files."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se encontró %lld archivo grande o sobrante."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se encontraron %lld archivos grandes o sobrantes."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier volumineux ou résiduel trouvé."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers volumineux ou résiduels trouvés."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "大きなファイルまたは残ったファイルが %lld 個見つかりました。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Four views of your disk": {
+      "comment": "Welcome sheet, page 3 title: the app has four tabs.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vier Ansichten Ihrer Festplatte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuatro vistas de tu disco"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quatre vues de votre disque"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4つの視点でディスクを確認"
           }
         }
       }
@@ -5917,6 +7370,35 @@
         }
       }
     },
+    "Hide protected items": {
+      "comment": "Button at the end of the list when protected rows are shown.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschützte Objekte ausblenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar ítems protegidos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer les éléments protégés"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保護項目を非表示"
+          }
+        }
+      }
+    },
     "Home folder (~)": {
       "comment": "Name of the home folder in the Folders menu. Keep the (~).",
       "localizations": {
@@ -6115,6 +7597,35 @@
         }
       }
     },
+    "Inside your Library": {
+      "comment": "Overview section heading: the biggest folders in ~/Library.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Ihrer Library"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dentro de tu Biblioteca"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans votre Bibliothèque"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリ内"
+          }
+        }
+      }
+    },
     "Installed dependencies. Restored by `npm install`.": {
       "localizations": {
         "de": {
@@ -6195,6 +7706,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "インストール済みのpodです。`pod install` で復元されます。"
+          }
+        }
+      }
+    },
+    "Installers & disk images": {
+      "comment": "Group heading in Large Files mode: .pkg, .dmg and .iso files.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installationsprogramme & Images"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instaladores e imágenes de disco"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installateurs et images disque"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インストーラとディスクイメージ"
           }
         }
       }
@@ -6454,6 +7994,35 @@
         }
       }
     },
+    "Keep the newest": {
+      "comment": "Confirm sheet button: unticks the newest installer of a product.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neueste behalten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservar el más reciente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder le plus récent"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新版を残す"
+          }
+        }
+      }
+    },
     "Keras models": {
       "localizations": {
         "de": {
@@ -6567,6 +8136,35 @@
         }
       }
     },
+    "Large Files": {
+      "comment": "Mode tab: the scan for big loose files (installers, disk images, archives, videos) and the storage breakdown. Keep short; macOS Storage settings has a 'Large Files' tab with the same meaning.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Große Dateien"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos grandes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers volumineux"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大きなファイル"
+          }
+        }
+      }
+    },
     "Leftover files that your tools rebuild automatically. Deleting them costs you nothing but one slower build.": {
       "comment": "Explainer under the Safe heading.",
       "localizations": {
@@ -6592,6 +8190,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "ツールが自動的に再構築する残りファイルです。削除しても、一度ビルドが遅くなるだけです。"
+          }
+        }
+      }
+    },
+    "Leftovers such as older installers and unfinished downloads.": {
+      "comment": "Explainer under the Safe heading in Large Files mode.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überbleibsel wie ältere Installationsprogramme und unvollständige Downloads."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restos como instaladores antiguos y descargas sin terminar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers résiduels, comme d’anciens installateurs et des téléchargements inachevés."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "古いインストーラや未完了のダウンロードなどの残りファイル。"
           }
         }
       }
@@ -6766,31 +8393,89 @@
         }
       }
     },
-    "Looking for Docker, Homebrew…": {
-      "comment": "Tools menu placeholder while installed tools are probed. Product names.",
+    "Looking for large files…": {
+      "comment": "Status while the granted folders are walked for big files in Large Files mode.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suche nach Docker, Homebrew…"
+            "value": "Suche nach großen Dateien …"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buscando Docker, Homebrew…"
+            "value": "Buscando archivos grandes…"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recherche de Docker, Homebrew…"
+            "value": "Recherche des fichiers volumineux…"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Docker、Homebrewなどを検索中…"
+            "value": "大きなファイルを探しています…"
+          }
+        }
+      }
+    },
+    "Looking through your folders for big files, old installers and unfinished downloads.": {
+      "comment": "First-scan text in Large Files mode.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Ordner werden nach großen Dateien, alten Installationsprogrammen und unvollständigen Downloads durchsucht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando en tus carpetas archivos grandes, instaladores antiguos y descargas sin terminar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche de gros fichiers, d’anciens installateurs et de téléchargements inachevés dans vos dossiers."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダ内の大きなファイル、古いインストーラ、未完了のダウンロードを探しています。"
+          }
+        }
+      }
+    },
+    "Mail": {
+      "comment": "Storage slice: Mail's messages and attachments. Use the term macOS Storage settings uses.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メール"
           }
         }
       }
@@ -6847,6 +8532,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Maven、Cargo、またはsbtのビルド出力です。次のビルドで再構築されます。"
+          }
+        }
+      }
+    },
+    "Measured %@": {
+      "comment": "Overview: when the disk was last measured. %@ is a relative time such as '5 minutes ago'.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemessen: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medido %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière mesure : %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終測定: %@"
+          }
+        }
+      }
+    },
+    "Measuring app caches, logs and device backups. This usually takes a few seconds.": {
+      "comment": "First-scan text in System Data mode.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Caches, Protokolle und Geräte-Backups werden gemessen. Das dauert meist nur wenige Sekunden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Midiendo cachés de apps, registros y copias de seguridad de dispositivos. Suele tardar unos segundos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesure des caches d’apps, des journaux et des sauvegardes d’appareils. Cela prend généralement quelques secondes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリのキャッシュ、ログ、デバイスのバックアップを測定しています。通常は数秒で完了します。"
           }
         }
       }
@@ -6950,6 +8693,35 @@
         }
       }
     },
+    "Measuring storage by category…": {
+      "comment": "Placeholder while the Overview measures the disk for the first time.\nStatus while the Overview measures storage by category and app.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicher wird nach Kategorie gemessen …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Midiendo el almacenamiento por categoría…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesure du stockage par catégorie…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カテゴリ別にストレージを計測しています…"
+          }
+        }
+      }
+    },
     "Measuring your caches and walking your projects. This usually takes a few seconds.": {
       "localizations": {
         "de": {
@@ -6974,6 +8746,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "キャッシュを計測し、プロジェクトを調べています。通常は数秒で終わります。"
+          }
+        }
+      }
+    },
+    "Measuring…": {
+      "comment": "Overview: shown while the disk is being re-measured.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird gemessen…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Midiendo…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesure en cours…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測定中…"
+          }
+        }
+      }
+    },
+    "Messages": {
+      "comment": "Storage slice: Messages history and attachments. Use the term macOS Storage settings uses.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachrichten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensajes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メッセージ"
+          }
+        }
+      }
+    },
+    "Mode": {
+      "comment": "VoiceOver name of the Overview / Developer / System Data / Large Files switch.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モード"
           }
         }
       }
@@ -7185,6 +9044,35 @@
         }
       }
     },
+    "Move to Trash…": {
+      "comment": "Menu item: opens the confirmation sheet for the selected items.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Papierkorb legen…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trasladar a la papelera…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer dans la corbeille…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴミ箱に入れる…"
+          }
+        }
+      }
+    },
     "Moved %lld items to the Trash — %@ recoverable until you empty it.": {
       "comment": "Banner after a move. %1$lld is the number of items, %2$@ their size.",
       "localizations": {
@@ -7363,6 +9251,64 @@
         }
       }
     },
+    "Moved there by DevSweep. macOS keeps the Trash private, so anything else in it is not counted.": {
+      "comment": "Overview Trash card when the Trash cannot be read but DevSweep knows what it moved there.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von DevSweep dorthin gelegt. macOS gewährt keinen Einblick in den Papierkorb, daher wird sein übriger Inhalt nicht mitgezählt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DevSweep lo ha trasladado allí. macOS mantiene privada la Papelera, así que no se cuenta el resto de su contenido."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placé dans la Corbeille par DevSweep. macOS ne permet pas aux apps de consulter la Corbeille ; le reste de son contenu n’est donc pas compté."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DevSweepがゴミ箱に入れたもの。macOSはゴミ箱の中身をアプリに公開しないため、それ以外のものは集計されていません。"
+          }
+        }
+      }
+    },
+    "Movies & TV": {
+      "comment": "Storage slice: the Movies folder, including the TV app's library.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filme & TV"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Películas y TV"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Films et TV"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ムービーとTV"
+          }
+        }
+      }
+    },
     "Moving %lld items to the Trash…": {
       "comment": "Status while items move. %lld is the number of items.",
       "localizations": {
@@ -7452,6 +9398,35 @@
         }
       }
     },
+    "Music": {
+      "comment": "Storage breakdown slice: the Music folder.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Música"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musique"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミュージック"
+          }
+        }
+      }
+    },
     "Neovim cache": {
       "localizations": {
         "de": {
@@ -7476,6 +9451,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Neovimキャッシュ"
+          }
+        }
+      }
+    },
+    "Newest version — not selected unless you tick it.  ·  %@": {
+      "comment": "Row subtitle for the newest installer of a product in Large Files mode. %@ is the folder and last-opened text. Keep the separator.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neueste Version — wird nur ausgewählt, wenn Sie sie anhaken.  ·  %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión más reciente: no se selecciona a menos que la marques.  ·  %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version la plus récente — non sélectionnée sauf si vous la cochez.  ·  %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新バージョン — チェックを入れない限り選択されません。  ·  %@"
           }
         }
       }
@@ -7652,6 +9656,35 @@
         }
       }
     },
+    "No large files, old installers or unfinished downloads in the folders DevSweep can see.": {
+      "comment": "Empty state in Large Files mode.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine großen Dateien, alten Installationsprogramme oder unvollständigen Downloads in den Ordnern, die DevSweep sehen kann."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay archivos grandes, instaladores antiguos ni descargas sin terminar en las carpetas que DevSweep puede ver."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun fichier volumineux, ancien installateur ou téléchargement inachevé dans les dossiers que DevSweep peut voir."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DevSweepがアクセスできるフォルダに、大きなファイル、古いインストーラ、未完了のダウンロードはありません。"
+          }
+        }
+      }
+    },
     "Node & web": {
       "comment": "Group heading: Node.js and web front-end tooling. 'Node' is a product name.",
       "localizations": {
@@ -7761,6 +9794,151 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nodeバージョン（nvm）"
+          }
+        }
+      }
+    },
+    "None. The whole Home folder is searched for build output.": {
+      "comment": "Settings: shown when no folder is excluded from project scanning.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine. Der gesamte Benutzerordner wird nach Build-Ausgaben durchsucht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna. Se buscan resultados de compilación en toda la carpeta de inicio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun. Tout le dossier de départ est parcouru à la recherche de sorties de compilation."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "なし。ホームフォルダ全体からビルド出力を検索します。"
+          }
+        }
+      }
+    },
+    "Not measured: %@. macOS lets only apps with Full Disk Access look inside these, so their space is counted in System Data.": {
+      "comment": "Overview note. %@ is a list of storage categories (Photos, Mail, Messages…) that could not be measured.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht gemessen: %@. Unter macOS dürfen nur Apps mit Festplattenvollzugriff darauf zugreifen, daher wird ihr Speicherplatz zu den Systemdaten gezählt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin medir: %@. macOS solo permite ver su contenido a las apps con Acceso total al disco, así que su espacio se cuenta en Datos del sistema."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non mesurés : %@. macOS ne permet qu’aux apps disposant de l’Accès complet au disque d’en consulter le contenu ; leur espace est donc compté dans les Données système."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未測定: %@。macOSではフルディスクアクセスが許可されたアプリしかこれらの中身を確認できないため、その容量はシステムデータに含まれます。"
+          }
+        }
+      }
+    },
+    "Not scanned yet": {
+      "comment": "Overview card when a tab has never scanned.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nicht gescannt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún sin analizar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore analysé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未スキャン"
+          }
+        }
+      }
+    },
+    "Not selected": {
+      "comment": "Checkbox state.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht ausgewählt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No seleccionado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non sélectionné"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未選択"
+          }
+        }
+      }
+    },
+    "Not visible": {
+      "comment": "Overview Trash card when macOS does not let DevSweep look inside the Trash.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht sichtbar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No visible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non visible"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示できません"
           }
         }
       }
@@ -8023,6 +10201,124 @@
         }
       }
     },
+    "Nothing waiting to be freed.": {
+      "comment": "Overview Trash card when it is empty.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts wartet auf Freigabe."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada pendiente de liberar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun espace en attente de libération."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解放待ちの項目はありません。"
+          }
+        }
+      }
+    },
+    "Nothing was moved: %lld items could not go to the Trash.": {
+      "comment": "Status when a move failed for every item. %lld is the number of items.",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Es wurde nichts verschoben: %lld Objekt konnte nicht in den Papierkorb gelegt werden."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Es wurde nichts verschoben: %lld Objekte konnten nicht in den Papierkorb gelegt werden."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nothing was moved: %lld item could not go to the Trash."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nothing was moved: %lld items could not go to the Trash."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "No se ha trasladado nada: %lld ítem no se ha podido trasladar a la Papelera."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "No se ha trasladado nada: %lld ítems no se han podido trasladar a la Papelera."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Rien n’a été déplacé : %lld élément n’a pas pu être placé dans la Corbeille."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Rien n’a été déplacé : %lld éléments n’ont pas pu être placés dans la Corbeille."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "何も移動されませんでした: %lld 項目をゴミ箱に入れられませんでした。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "NuGet HTTP cache": {
       "localizations": {
         "de": {
@@ -8159,6 +10455,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        }
+      }
+    },
+    "Older than %@.  ·  %@": {
+      "comment": "Row subtitle for an older installer of a product. %1$@ is the newest version number (or file name), %2$@ the folder and last-opened text. Keep the separator.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Älter als %@.  ·  %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Older than %1$@.  ·  %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anterior a %1$@.  ·  %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antérieur à %1$@.  ·  %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ より古いバージョン。  ·  %2$@"
+          }
+        }
+      }
+    },
+    "Older versions": {
+      "comment": "Group heading in Large Files mode: files that sit next to a newer version of themselves (e.g. App-1.2.pkg beside App-1.3.pkg).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ältere Versionen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versiones anteriores"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anciennes versions"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "古いバージョン"
           }
         }
       }
@@ -8331,6 +10691,64 @@
         }
       }
     },
+    "Opens the %@ tab.": {
+      "comment": "Accessibility hint on an Overview card's button. %@ is the tab name.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet den Tab „%@“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la pestaña %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre l’onglet %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」タブを開きます。"
+          }
+        }
+      }
+    },
+    "Other Users & Shared": {
+      "comment": "Storage slice: the Shared folder and other user accounts. Use the term macOS Storage settings uses.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere Benutzer & Geteilt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otros usuarios y compartidos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres utilisateurs et partagés"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかのユーザと共有"
+          }
+        }
+      }
+    },
     "Other caches": {
       "comment": "Group heading for caches that fit no other group.",
       "localizations": {
@@ -8356,6 +10774,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "その他のキャッシュ"
+          }
+        }
+      }
+    },
+    "Other large files": {
+      "comment": "Group heading in Large Files mode: big files that fit no other group.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere große Dateien"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otros archivos grandes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres fichiers volumineux"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その他の大きなファイル"
+          }
+        }
+      }
+    },
+    "Overview": {
+      "comment": "Mode tab: the storage dashboard (where the disk space went, by category and app). Keep short.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersicht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vue d’ensemble"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概要"
+          }
+        }
+      }
+    },
+    "Overview: where your disk space went. Developer: toolchains, caches and build output. System Data: app caches, logs and device backups. Large Files: big files, old installers and unfinished downloads.": {
+      "comment": "Tooltip on the mode switch. Each mode name must match its tab label.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersicht: wo Ihr Speicherplatz geblieben ist. Entwickler: Toolchains, Caches und Build-Ausgaben. Systemdaten: App-Caches, Protokolle und Geräte-Backups. Große Dateien: große Dateien, alte Installationsprogramme und unvollständige Downloads."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumen: qué ocupa el espacio del disco. Desarrollador: herramientas de desarrollo, cachés y resultados de compilación. Datos del sistema: cachés de apps, registros y copias de seguridad de dispositivos. Archivos grandes: archivos grandes, instaladores antiguos y descargas sin terminar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vue d’ensemble : où est passé l’espace de votre disque. Développeur : chaînes d’outils, caches et sorties de compilation. Données système : caches d’apps, journaux et sauvegardes d’appareils. Fichiers volumineux : gros fichiers, anciens installateurs et téléchargements inachevés."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概要: ディスク容量の内訳。開発者: ツールチェーン、キャッシュ、ビルド出力。システムデータ: アプリのキャッシュ、ログ、デバイスのバックアップ。大きなファイル: 大きなファイル、古いインストーラ、未完了のダウンロード。"
           }
         }
       }
@@ -8477,6 +10982,93 @@
         }
       }
     },
+    "Partly selected": {
+      "comment": "Checkbox state.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teilweise ausgewählt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parcialmente seleccionado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partiellement sélectionné"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一部選択済み"
+          }
+        }
+      }
+    },
+    "Photos": {
+      "comment": "Storage slice: the Pictures folder and the Photos library. Use the term macOS Storage settings uses.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真"
+          }
+        }
+      }
+    },
+    "Photos & images": {
+      "comment": "Group heading in Large Files mode: photos, RAW files and layered images.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos & Bilder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos e imágenes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos et images"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真とイメージ"
+          }
+        }
+      }
+    },
     "Pick a folder for DevSweep to scan. Your Home folder covers every cache; you can also pick a single project or cache directory.": {
       "comment": "Folder picker message.",
       "localizations": {
@@ -8506,30 +11098,31 @@
         }
       }
     },
-    "Pick another tag, or All to see everything found.": {
+    "Pick another tag, or All, under Tools ▸ Safety Filter.": {
+      "comment": "Empty-state hint when the safety filter hides everything. 'Tools' is the toolbar menu; 'Safety Filter' must match its menu item.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wählen Sie eine andere Markierung oder „Alle“, um alles Gefundene zu sehen."
+            "value": "Wählen Sie unter Tools ▸ Sicherheitsfilter eine andere Markierung oder „Alle“."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elige otra etiqueta, o Todo para ver todo lo encontrado."
+            "value": "Elige otra etiqueta, o Todo, en Herramientas ▸ Filtro de seguridad."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisissez un autre badge, ou Tout pour voir l’ensemble des résultats."
+            "value": "Choisissez une autre étiquette, ou Tout, dans Outils ▸ Filtre de sécurité."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "別のタグを選ぶか、「すべて」を選んで見つかったすべての項目を表示してください。"
+            "value": "「ツール ▸ 安全性フィルタ」で別のタグか「すべて」を選んでください。"
           }
         }
       }
@@ -8786,6 +11379,35 @@
         }
       }
     },
+    "Press Rescan to measure your disk.": {
+      "comment": "Overview empty state before the first measurement.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicken Sie auf „Erneut scannen“, um Ihre Festplatte zu messen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en Volver a analizar para medir el disco."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur Analyser à nouveau pour mesurer votre disque."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「再スキャン」をクリックしてディスクを測定してください。"
+          }
+        }
+      }
+    },
     "Project artifacts": {
       "comment": "Group heading: build output found inside the user's own project folders (node_modules, target, build…).",
       "localizations": {
@@ -8900,6 +11522,35 @@
         }
       }
     },
+    "Protected, cannot be selected": {
+      "comment": "VoiceOver value of a Protected row.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschützt, nicht auswählbar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protegido, no se puede seleccionar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protégé, ne peut pas être sélectionné"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保護、選択できません"
+          }
+        }
+      }
+    },
     "Provisioning profiles": {
       "localizations": {
         "de": {
@@ -9009,6 +11660,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "元に戻す"
+          }
+        }
+      }
+    },
+    "Put Back Last Cleanup": {
+      "comment": "Menu item: restores the items of the last move from the Trash.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Bereinigung zurücklegen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devolver la última limpieza"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remettre le dernier nettoyage"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前回のクリーンアップを元に戻す"
           }
         }
       }
@@ -9568,6 +12248,35 @@
         }
       }
     },
+    "Review and clean": {
+      "comment": "Overview card button: opens the tab to tick and remove items.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfen und bereinigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar y limpiar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier et nettoyer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認してクリーンアップ"
+          }
+        }
+      }
+    },
     "Review and pick": {
       "comment": "Welcome sheet, step 2 title.",
       "localizations": {
@@ -9739,6 +12448,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@を実行中…"
+          }
+        }
+      }
+    },
+    "Running low on space.": {
+      "comment": "Appended to the disk gauge's VoiceOver value when under 10% of the disk is free.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherplatz wird knapp."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queda poco espacio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espace disque presque saturé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空き容量が不足しています。"
           }
         }
       }
@@ -10033,6 +12771,35 @@
         }
       }
     },
+    "Safety Filter": {
+      "comment": "Name of the All/Safe/Review/Protected filter (View menu).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherheitsfilter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtro de seguridad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtre de sécurité"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全性フィルタ"
+          }
+        }
+      }
+    },
     "Scala's artifact cache. Re-fetched by sbt or Mill on demand.": {
       "localizations": {
         "de": {
@@ -10057,6 +12824,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scalaのアーティファクトキャッシュです。必要に応じてsbtやMillが再取得します。"
+          }
+        }
+      }
+    },
+    "Scan": {
+      "comment": "Overview card button: opens a tab that has never scanned, which starts its scan.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analizar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキャン"
+          }
+        }
+      }
+    },
+    "Scan again (⌘R)": {
+      "comment": "Tooltip on the toolbar Rescan button.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut scannen (⌘R)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a analizar (⌘R)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser à nouveau (⌘R)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再スキャン (⌘R)"
           }
         }
       }
@@ -10237,6 +13062,7 @@
       }
     },
     "Search": {
+      "comment": "Placeholder and VoiceOver name of the search field.",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -10264,31 +13090,89 @@
         }
       }
     },
-    "Select %@": {
-      "comment": "Accessibility label of a row's checkbox. %@ is the row title.",
+    "Select all but newest": {
+      "comment": "Button on a product heading in Large Files: ticks every installer of the product except the newest version.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ auswählen"
+            "value": "Alle außer der neuesten auswählen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seleccionar %@"
+            "value": "Seleccionar todo salvo el más reciente"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sélectionner %@"
+            "value": "Tout sélectionner sauf le plus récent"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@を選択"
+            "value": "最新版以外をすべて選択"
+          }
+        }
+      }
+    },
+    "Select all in %@": {
+      "comment": "Accessibility label of a group heading's checkbox. %@ is the group name.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle in %@ auswählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar todo en %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout sélectionner dans %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 内の項目をすべて選択"
+          }
+        }
+      }
+    },
+    "Select all in this group": {
+      "comment": "Group heading context menu and VoiceOver action: ticks every row of the group.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle in dieser Gruppe auswählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar todo en este grupo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout sélectionner dans ce groupe"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このグループをすべて選択"
           }
         }
       }
@@ -10317,6 +13201,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "安全な項目をすべて選択"
+          }
+        }
+      }
+    },
+    "Select every item in this group": {
+      "comment": "Tooltip on a group heading's checkbox.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Objekte in dieser Gruppe auswählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar todos los ítems de este grupo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionner tous les éléments de ce groupe"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このグループのすべての項目を選択"
           }
         }
       }
@@ -10350,6 +13263,35 @@
         }
       }
     },
+    "Select old installers & broken downloads — %@": {
+      "comment": "Main button in Large Files mode when nothing is selected. Safe rows there are older installer versions and unfinished downloads. %@ is their total size.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alte Installationsprogramme & unvollständige Downloads auswählen — %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar instaladores antiguos y descargas sin terminar — %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionner les anciens installateurs et téléchargements inachevés — %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "古いインストーラと未完了のダウンロードを選択 — %@"
+          }
+        }
+      }
+    },
     "Select the folder named “%@”, then click Grant Access. This lets DevSweep find every developer cache in one step.": {
       "comment": "Folder picker message. %@ is the user's account folder name. 'Grant Access' must match the button title.",
       "localizations": {
@@ -10375,6 +13317,153 @@
           "stringUnit": {
             "state": "translated",
             "value": "「%@」という名前のフォルダを選択し、「アクセスを許可」をクリックしてください。これでDevSweepがすべての開発者向けキャッシュを一度に見つけられます。"
+          }
+        }
+      }
+    },
+    "Selected": {
+      "comment": "Checkbox state.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgewählt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionné"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択済み"
+          }
+        }
+      }
+    },
+    "Selected %lld items — %@": {
+      "comment": "VoiceOver announcement after Select everything safe. %1$lld items, %2$@ size.",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt ausgewählt — %@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekte ausgewählt — %@"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Selected %lld item — %@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Selected %lld items — %@"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld ítem seleccionado — %2$@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld ítems seleccionados — %2$@"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld élément sélectionné — %2$@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld éléments sélectionnés — %2$@"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld 項目を選択しました — %2$@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Selection, filters and cleanup tools": {
+      "comment": "Tooltip on the toolbar Tools menu.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auswahl, Filter und Bereinigungstools"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selección, filtros y herramientas de limpieza"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélection, filtres et outils de nettoyage"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択、フィルタ、クリーンアップツール"
           }
         }
       }
@@ -10488,6 +13577,311 @@
           "stringUnit": {
             "state": "translated",
             "value": "共有コンパイルキャッシュです。コンパイルするたびに再構築されます。"
+          }
+        }
+      }
+    },
+    "Show %@ in Finder": {
+      "comment": "Accessibility label of the Overview's reveal button. %@ is an app or folder name.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ im Finder zeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar %@ en el Finder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher %@ dans le Finder"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ をFinderに表示"
+          }
+        }
+      }
+    },
+    "Show %lld protected items DevSweep won't touch": {
+      "comment": "Button at the end of the list. Protected rows (settings, credentials, tools) are hidden by default; %lld is how many.",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld geschütztes Objekt anzeigen, das DevSweep nicht antastet"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld geschützte Objekte anzeigen, die DevSweep nicht antastet"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Show %lld protected item DevSweep won't touch"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Show %lld protected items DevSweep won't touch"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mostrar %lld ítem protegido que DevSweep no tocará"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mostrar %lld ítems protegidos que DevSweep no tocará"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Afficher %lld élément protégé auquel DevSweep ne touchera pas"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Afficher les %lld éléments protégés auxquels DevSweep ne touchera pas"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "DevSweepが操作しない保護項目を表示（%lld 項目）"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Show Protected Items": {
+      "comment": "View menu toggle: show rows DevSweep never touches (settings, credentials, tools).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschützte Objekte anzeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar ítems protegidos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les éléments protégés"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保護項目を表示"
+          }
+        }
+      }
+    },
+    "Show all %lld apps": {
+      "comment": "Overview: expands the app list. %lld is how many apps there are.",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld App anzeigen"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Alle %lld Apps anzeigen"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mostrar %lld app"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mostrar las %lld apps"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Afficher %lld app"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Afficher les %lld apps"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld 個のアプリをすべて表示"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Show fewer apps": {
+      "comment": "Overview: collapses the app list.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weniger Apps anzeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar menos apps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher moins d’apps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示するアプリを減らす"
+          }
+        }
+      }
+    },
+    "Show in Finder": {
+      "comment": "Tooltip on the Overview's reveal button.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Finder zeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar en el Finder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher dans le Finder"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finderに表示"
+          }
+        }
+      }
+    },
+    "Shows or hides the items in this group.": {
+      "comment": "Accessibility hint on a group heading.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blendet die Objekte dieser Gruppe ein oder aus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra u oculta los ítems de este grupo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche ou masque les éléments de ce groupe."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このグループの項目を表示または非表示にします。"
           }
         }
       }
@@ -10830,7 +14224,37 @@
         }
       }
     },
-    "Stop excluding": {
+    "Still on your disk until you empty the Trash.": {
+      "comment": "Overview Trash card when it holds something.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belegt weiterhin Speicherplatz, bis Sie den Papierkorb entleeren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigue ocupando el disco hasta que vacíes la Papelera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toujours sur votre disque tant que vous n’avez pas vidé la Corbeille."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴミ箱を空にするまでディスク上に残ります。"
+          }
+        }
+      }
+    },
+    "Stop Excluding": {
+      "comment": "Settings button: removes a folder from the excluded list.",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -10854,6 +14278,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "除外を解除"
+          }
+        }
+      }
+    },
+    "Storage measured.": {
+      "comment": "Status after the Overview has measured the disk.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherplatz gemessen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almacenamiento medido."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockage mesuré."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレージを測定しました。"
           }
         }
       }
@@ -11001,7 +14454,7 @@
       }
     },
     "System Data": {
-      "comment": "Mode tab: the scan for app caches, logs and device backups. Use the exact term macOS System Settings ▸ General ▸ Storage shows for 'System Data' in this language.",
+      "comment": "Mode tab: the scan for app caches, logs and device backups. Use the exact term macOS System Settings ▸ General ▸ Storage shows for 'System Data' in this language.\nStorage slice: what the disk reports used outside the measured folders — system caches and logs, other users, local Time Machine snapshots, files apps keep private. Use the exact term macOS Storage settings uses for 'System Data'.",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -11054,6 +14507,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "システムの言語"
+          }
+        }
+      }
+    },
+    "Temporary files apps recreate on their own.": {
+      "comment": "Explainer under the Safe heading in System Data mode.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporäre Dateien, die Apps von selbst neu erstellen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos temporales que las apps vuelven a crear por sí solas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers temporaires que les apps recréent d’elles-mêmes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリが自動的に再作成する一時ファイル。"
           }
         }
       }
@@ -11338,6 +14820,35 @@
         }
       }
     },
+    "The Safety Filter in the Tools menu may also be hiding rows.": {
+      "comment": "No-match hint when a safety filter is active. 'Safety Filter' must match the menu item.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Möglicherweise blendet auch der Sicherheitsfilter im Menü „Tools“ Zeilen aus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puede que el Filtro de seguridad del menú Herramientas también esté ocultando filas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Filtre de sécurité du menu Outils masque peut-être aussi des lignes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「ツール」メニューの「安全性フィルタ」で行が非表示になっている可能性もあります。"
+          }
+        }
+      }
+    },
     "The Trash holds %@. Your disk does not get that space back until you empty it.": {
       "localizations": {
         "de": {
@@ -11390,6 +14901,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "グローバルなNuGetパッケージフォルダです。`dotnet restore` がプロジェクトの参照するものを再ダウンロードします。"
+          }
+        }
+      }
+    },
+    "The newest %@ installer is selected too.": {
+      "comment": "Confirm sheet warning. %@ is the product name (never translated).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das neueste Installationsprogramm von %@ ist ebenfalls ausgewählt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También está seleccionado el instalador más reciente de %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’installateur %@ le plus récent est également sélectionné."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新の %@ インストーラも選択されています。"
+          }
+        }
+      }
+    },
+    "The operating system: the sealed system volume, boot files, Recovery and downloaded updates. Managed by macOS; nothing here can be removed by hand.": {
+      "comment": "Explanation of the macOS storage slice.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Betriebssystem: das versiegelte Systemvolume, Startdateien, die Wiederherstellung und heruntergeladene Updates. Wird von macOS verwaltet; hier lässt sich nichts manuell entfernen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El sistema operativo: el volumen del sistema sellado, los archivos de arranque, Recuperación y las actualizaciones descargadas. Lo gestiona macOS; nada de esto se puede eliminar a mano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le système d’exploitation : le volume système scellé, les fichiers de démarrage, la Récupération et les mises à jour téléchargées. Géré par macOS ; rien ici ne peut être supprimé manuellement."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オペレーティングシステム: 署名済みシステムボリューム、起動ファイル、復旧領域、ダウンロード済みのアップデート。macOSによって管理されており、手動で削除できるものはありません。"
           }
         }
       }
@@ -11562,6 +15131,35 @@
         }
       }
     },
+    "The size of each app itself. To remove an app, drag it from Applications to the Trash; its caches show up in the System Data tab.": {
+      "comment": "Overview: explanation under the Apps heading.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Größe jeder App selbst. Um eine App zu entfernen, ziehen Sie sie aus „Programme“ in den Papierkorb; ihre Caches erscheinen im Tab „Systemdaten“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El tamaño de cada app en sí. Para eliminar una app, arrástrala de Aplicaciones a la Papelera; sus cachés aparecen en la pestaña Datos del sistema."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La taille de chaque app elle-même. Pour supprimer une app, faites-la glisser du dossier Applications vers la Corbeille ; ses caches apparaissent dans l’onglet Données système."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各アプリ本体のサイズです。アプリを削除するには、「アプリケーション」フォルダからゴミ箱にドラッグします。アプリのキャッシュは「システムデータ」タブに表示されます。"
+          }
+        }
+      }
+    },
     "These come back too, but slowly — a big download or a long rebuild. Each row says what it costs. Read it before you tick.": {
       "comment": "Explainer under the Review heading. 'Tick' means select the checkbox.",
       "localizations": {
@@ -11705,6 +15303,35 @@
         }
       }
     },
+    "Ticks every older build of this product and leaves the newest alone.": {
+      "comment": "Tooltip on 'Select all but newest'.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hakt alle älteren Builds dieses Produkts an und lässt den neuesten unberührt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marca todas las versiones anteriores de este producto y deja sin marcar la más reciente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coche toutes les anciennes versions de ce produit sans toucher à la plus récente."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この製品の古いビルドにすべてチェックを入れ、最新版はそのままにします。"
+          }
+        }
+      }
+    },
     "Timed out.\n\n%@": {
       "comment": "Result alert after a prune tool ran too long. %@ is the tool's own output, shown as is.",
       "localizations": {
@@ -11762,30 +15389,118 @@
         }
       }
     },
-    "Try a tool name, a path, or clear the tag filter.": {
+    "Trash": {
+      "comment": "Overview card title for the Trash.\nStorage breakdown slice: files waiting in the Trash.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versuchen Sie einen Tool-Namen oder einen Pfad, oder heben Sie den Markierungsfilter auf."
+            "value": "Papierkorb"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prueba con el nombre de una herramienta o una ruta, o quita el filtro de etiqueta."
+            "value": "Papelera"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Essayez un nom d’outil, un chemin, ou effacez le filtre de badge."
+            "value": "Corbeille"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ツール名やパスで試すか、タグフィルタを解除してください。"
+            "value": "ゴミ箱"
+          }
+        }
+      }
+    },
+    "Try a file name or a folder.": {
+      "comment": "No-match hint in Large Files mode.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versuchen Sie es mit einem Dateinamen oder Ordner."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba con un nombre de archivo o una carpeta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayez un nom de fichier ou un dossier."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイル名やフォルダ名で検索してみてください。"
+          }
+        }
+      }
+    },
+    "Try a tool name or a path.": {
+      "comment": "No-match hint in Developer mode.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versuchen Sie es mit einem Tool-Namen oder Pfad."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba con el nombre de una herramienta o una ruta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayez un nom d’outil ou un chemin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ツール名やパスで検索してみてください。"
+          }
+        }
+      }
+    },
+    "Try an app name or a path.": {
+      "comment": "No-match hint in System Data mode.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versuchen Sie es mit einem App-Namen oder Pfad."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba con el nombre de una app o una ruta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayez un nom d’app ou un chemin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ名やパスで検索してみてください。"
           }
         }
       }
@@ -11818,35 +15533,6 @@
         }
       }
     },
-    "Two sweeps in one": {
-      "comment": "Welcome sheet, page 3 title: the app has two scan modes.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zwei Durchgänge in einem"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dos barridos en uno"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deux balayages en un"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2つのスキャンをひとつに"
-          }
-        }
-      }
-    },
     "TypeScript cache": {
       "localizations": {
         "de": {
@@ -11871,6 +15557,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "TypeScriptキャッシュ"
+          }
+        }
+      }
+    },
+    "Unfinished downloads": {
+      "comment": "Group heading in Large Files mode: browser downloads that never completed (.crdownload, .part, .download).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unvollständige Downloads"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargas sin terminar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargements inachevés"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未完了のダウンロード"
           }
         }
       }
@@ -12324,6 +16039,64 @@
         }
       }
     },
+    "Version unknown — not selected unless you tick it.  ·  %@": {
+      "comment": "Row subtitle for an installer of a product whose file name carries no version number. %@ is the folder and last-opened text. Keep the separator.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version unbekannt — wird nur ausgewählt, wenn Sie es anhaken.  ·  %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión desconocida: no se selecciona a menos que lo marques.  ·  %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version inconnue — non sélectionnée sauf si vous la cochez.  ·  %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン不明 — チェックを入れない限り選択されません。  ·  %@"
+          }
+        }
+      }
+    },
+    "Videos": {
+      "comment": "Group heading in Large Files mode: movie files.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vídeos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vidéos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ビデオ"
+          }
+        }
+      }
+    },
     "Virtual devices (AVDs)": {
       "localizations": {
         "de": {
@@ -12348,6 +16121,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "仮想デバイス（AVD）"
+          }
+        }
+      }
+    },
+    "Virtual machines": {
+      "comment": "Group heading in Large Files mode: virtual machine disks and images.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virtuelle Maschinen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máquinas virtuales"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machines virtuelles"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仮想マシン"
           }
         }
       }
@@ -12409,6 +16211,64 @@
         }
       }
     },
+    "What you can clean": {
+      "comment": "Overview section heading above the cards for each cleaning tab.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was Sie bereinigen können"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que puedes limpiar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que vous pouvez nettoyer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリーンアップできるもの"
+          }
+        }
+      }
+    },
+    "Where apps keep settings, caches and data. Remove apps you no longer use rather than these folders; the System Data and Developer tabs find what is safe to clear.": {
+      "comment": "Overview: explanation under the Library heading.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier speichern Apps Einstellungen, Caches und Daten. Entfernen Sie lieber Apps, die Sie nicht mehr verwenden, als diese Ordner; die Tabs „Systemdaten“ und „Entwickler“ finden, was sich sicher löschen lässt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es donde las apps guardan ajustes, cachés y datos. Elimina las apps que ya no uses en lugar de estas carpetas; las pestañas Datos del sistema y Desarrollador encuentran lo que se puede borrar sin riesgo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emplacement où les apps conservent leurs réglages, caches et données. Plutôt que de supprimer ces dossiers, supprimez les apps que vous n’utilisez plus ; les onglets Données système et Développeur trouvent ce qui peut être effacé sans risque."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリが設定、キャッシュ、データを保存する場所です。これらのフォルダではなく、使わなくなったアプリを削除してください。安全に消去できるものは「システムデータ」タブと「開発者」タブで見つかります。"
+          }
+        }
+      }
+    },
     "Whole Flutter SDKs, one per version FVM manages. Re-downloadable with `fvm install`, but each is a gigabyte-scale clone.": {
       "localizations": {
         "de": {
@@ -12433,6 +16293,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Flutter SDK全体で、FVMが管理するバージョンごとに1つです。`fvm install` で再ダウンロードできますが、それぞれGB規模のクローンです。"
+          }
+        }
+      }
+    },
+    "Without your Home folder, DevSweep cannot see your files and apps' data, so most of the disk shows up as System Data.": {
+      "comment": "Overview banner when only some folders were granted.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Ihren Benutzerordner kann DevSweep Ihre Dateien und die Daten Ihrer Apps nicht sehen, daher erscheint der Großteil der Festplatte als Systemdaten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin tu carpeta de inicio, DevSweep no puede ver tus archivos ni los datos de las apps, así que la mayor parte del disco aparece como Datos del sistema."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans votre dossier de départ, DevSweep ne peut pas voir vos fichiers ni les données de vos apps ; la majeure partie du disque apparaît donc dans Données système."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホームフォルダへのアクセスがないと、DevSweepはファイルやアプリのデータを確認できないため、ディスクの大部分がシステムデータとして表示されます。"
           }
         }
       }
@@ -12466,6 +16355,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "XcodeのDerivedData。npmとGradleのキャッシュ。Dockerのレイヤー、Rustの `target` フォルダ、Pythonのvirtualenv、シミュレータのランタイム。DevSweepは**数十種類の開発者ツール**を理解し、ホームフォルダの普段開かない片隅に押し込まれた容量を見つけ出します。"
+          }
+        }
+      }
+    },
+    "Xcode's data: simulators, device support files, archives and build output. The Developer tab finds what can go.": {
+      "comment": "Explanation of the Developer storage slice. 'Developer' must match the tab name.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daten von Xcode: Simulatoren, Gerätesupportdateien, Archive und Build-Ausgaben. Der Tab „Entwickler“ findet, was entfernt werden kann."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos de Xcode: simuladores, archivos de soporte de dispositivos, archives y resultados de compilación. La pestaña Desarrollador encuentra lo que se puede eliminar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données de Xcode : simulateurs, fichiers de prise en charge des appareils, archives et sorties de compilation. L’onglet Développeur trouve ce qui peut être supprimé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xcodeのデータ: シミュレータ、デバイスサポートファイル、アーカイブ、ビルド出力。削除できるものは「開発者」タブで見つかります。"
           }
         }
       }
@@ -12666,6 +16584,64 @@
         }
       }
     },
+    "You've granted specific folders, so this list only covers those. Your Downloads, Documents and app data live under your Home folder.": {
+      "comment": "Banner in System Data and Large Files modes when only some folders were granted.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie haben nur Zugriff auf bestimmte Ordner gewährt, daher umfasst diese Liste nur diese Ordner. Ihre Downloads, Dokumente und App-Daten liegen in Ihrem Benutzerordner."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has dado acceso a carpetas concretas, así que esta lista solo incluye esas. Tus carpetas Descargas y Documentos y los datos de las apps están en tu carpeta de inicio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous n’avez donné accès qu’à certains dossiers ; cette liste ne couvre donc que ceux-ci. Vos dossiers Téléchargements et Documents ainsi que les données de vos apps se trouvent dans votre dossier de départ."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "特定のフォルダのみアクセスを許可しているため、このリストにはそれらのフォルダだけが含まれます。ダウンロード、書類、アプリのデータはホームフォルダ内にあります。"
+          }
+        }
+      }
+    },
+    "Your Home folder covers every cache and file DevSweep looks for. A single folder keeps the scan narrow.": {
+      "comment": "Settings: explanation under the granted folders.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihr Benutzerordner enthält alle Caches und Dateien, nach denen DevSweep sucht. Mit einem einzelnen Ordner bleibt der Scan auf diesen beschränkt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu carpeta de inicio abarca todas las cachés y archivos que busca DevSweep. Con una sola carpeta, el análisis es más limitado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre dossier de départ couvre tous les caches et fichiers que DevSweep recherche. Un seul dossier limite la portée de l’analyse."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホームフォルダには、DevSweepが探すすべてのキャッシュとファイルが含まれます。個別のフォルダを指定すると、スキャン範囲はそのフォルダに限られます。"
+          }
+        }
+      }
+    },
     "Your IDE configuration, keymaps and installed plugins. Not a cache.": {
       "localizations": {
         "de": {
@@ -12746,6 +16722,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "インストール済みのJDK、Gradle、Mavenのバージョンです。ツールチェーンです。"
+          }
+        }
+      }
+    },
+    "Your own files. Nothing brings them back once the Trash is emptied, so open one before you tick it.": {
+      "comment": "Explainer under the Review heading in Large Files mode.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre eigenen Dateien. Sobald der Papierkorb entleert ist, lassen sie sich nicht wiederherstellen — öffnen Sie eine Datei daher, bevor Sie sie anhaken."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus propios archivos. Nada los recupera una vez vaciada la Papelera, así que abre cada uno antes de marcarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos propres fichiers. Impossible de les récupérer une fois la Corbeille vidée : ouvrez chaque fichier avant de le cocher."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなた自身のファイルです。ゴミ箱を空にすると元に戻せないため、チェックを入れる前に開いて確認してください。"
           }
         }
       }
@@ -12891,35 +16896,6 @@
         }
       }
     },
-    "could be freed · %@ of it is safe": {
-      "comment": "Caption under the large reclaimable size, read together with it: '<size> could be freed · <size> of it is safe'. %@ is the size of the Safe items.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "könnten frei werden · davon %@ sicher"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "se podrían liberar · %@ son seguros"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "pourraient être libérés · dont %@ sans risque"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "解放可能 · うち %@ は安全"
-          }
-        }
-      }
-    },
     "electron-builder cache": {
       "localizations": {
         "de": {
@@ -12944,6 +16920,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "electron-builderキャッシュ"
+          }
+        }
+      }
+    },
+    "found that could be cleaned": {
+      "comment": "Caption under the large size in Developer and System Data modes.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gefunden, die sich bereinigen lassen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "encontrados que se pueden limpiar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trouvés pouvant être nettoyés"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "をクリーンアップ可能"
           }
         }
       }
@@ -13005,6 +17010,64 @@
         }
       }
     },
+    "iCloud Drive": {
+      "comment": "Storage slice: iCloud Drive files kept on this Mac. Product name, use Apple's term.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive"
+          }
+        }
+      }
+    },
+    "iOS Files": {
+      "comment": "Storage slice: iPhone and iPad backups and software updates kept by Finder. Use the term macOS Storage settings uses.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS-Dateien"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos de iOS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers iOS"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOSファイル"
+          }
+        }
+      }
+    },
     "iOS device support": {
       "localizations": {
         "de": {
@@ -13062,6 +17125,64 @@
         }
       }
     },
+    "in large and leftover files": {
+      "comment": "Caption under the large size in Large Files mode: the number is the user's own big files plus leftovers, not free space.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in großen Dateien und Überbleibseln"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en archivos grandes y restos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en fichiers volumineux et résiduels"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大きなファイルと残りファイル"
+          }
+        }
+      }
+    },
+    "in old installers and unfinished downloads": {
+      "comment": "Overview Large Files card: caption under the size of the Safe items.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in alten Installationsprogrammen und unvollständigen Downloads"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en instaladores antiguos y descargas sin terminar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en anciens installateurs et téléchargements inachevés"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "古いインストーラと未完了のダウンロード"
+          }
+        }
+      }
+    },
     "kubectl's discovery and response cache. Rebuilt on the next command.": {
       "localizations": {
         "de": {
@@ -13086,6 +17207,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "kubectlのディスカバリとレスポンスのキャッシュです。次のコマンド実行時に再構築されます。"
+          }
+        }
+      }
+    },
+    "macOS": {
+      "comment": "Storage slice: the operating system itself — system volume, boot files, recovery, pending updates. Product name.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        }
+      }
+    },
+    "macOS and System Data": {
+      "comment": "Overview section heading: the space the system uses.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS und Systemdaten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS y Datos del sistema"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS et Données système"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOSとシステムデータ"
+          }
+        }
+      }
+    },
+    "macOS keeps the Trash private from apps. Open it to see what is there.": {
+      "comment": "Overview Trash card when the Trash cannot be read and DevSweep moved nothing there.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS verbirgt den Inhalt des Papierkorbs vor Apps. Öffnen Sie ihn, um zu sehen, was darin liegt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS no permite a las apps ver el contenido de la Papelera. Ábrela para ver lo que contiene."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS ne permet pas aux apps de consulter la Corbeille. Ouvrez-la pour voir ce qu’elle contient."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOSはゴミ箱の中身をアプリに公開しません。中身を確認するにはゴミ箱を開いてください。"
           }
         }
       }

@@ -17,6 +17,44 @@ logs and diagnostics, iPhone and iPad backups — and names each app cache after
 the app it belongs to ("Spotify", not `com.spotify.client`). If the Developer
 scan finds nothing on a Mac, the app switches to System Data by itself.
 
+The window opens on the **Overview**: where the disk went, in the categories
+of Settings ▸ General ▸ Storage — macOS (read from the APFS system, Preboot,
+Update and Recovery volumes), System Data, Applications, Documents, Developer,
+iCloud Drive, Photos, Music, Movies & TV, Mail, Messages, iOS Files, the Trash,
+Other Users & Shared — with every app by size, the biggest folders in
+~/Library, and a card per tab saying what it found to clean. Apple's own
+per-category figures come from a private service no App Store app can read, so
+DevSweep measures the same places itself; on this machine Documents came out
+within 0.1 GB of Settings. macOS does not let apps list the Trash, so when it
+cannot be measured DevSweep shows what it moved there itself and says so.
+
+There is also **Large Files** mode. It walks the folders you
+granted for the files people actually forget — installers and disk images from
+5 MB, archives in Downloads and on the Desktop from 5 MB, anything else from
+50 MB — and sorts them into Installers & disk images, Compressed archives,
+Videos, Audio, Photos & images, Documents, Virtual machines, AI models and
+Other. Two groups go further:
+
+- **Installers by product.** Every .pkg/.dmg build of one product (all the
+  `ZotulaAgent-0.x.y-dev.pkg` files, from any folder) sits under one heading
+  named after the product, newest first. The heading's checkbox ticks the whole
+  product; *Select all but newest* ticks the old builds and keeps the newest,
+  which is tagged Review and never pre-selected.
+- **Older versions.** Other files that sit beside a newer version of themselves
+  (`App-0.10.3-dev.pkg` next to `App-0.15.2-dev.pkg`; a `.dmg` and a `.pkg` of
+  one product count as one family) are listed with the newer file named. The
+  newest is never offered. Old *installers* are Safe; anything else stays Review.
+- **Unfinished downloads** (`.crdownload`, `.part`, `.download`…) — Safe.
+
+Everything else is your own file and is tagged Review: nothing rebuilds it.
+The walk skips hidden folders, `~/Library` (System Data's job), dependency
+trees, SDK `cache` folders, bare git repositories and the inside of packages.
+
+Above the list a **Storage** panel answers "where did my disk go?": a bar and
+legend for Applications, Documents, Downloads, Desktop, Pictures, Movies, Music,
+Library, developer tools and other home files, the Trash, and — whatever the
+disk reports used beyond all that — macOS, system and other users.
+
 DevSweep ships on the Mac App Store and runs inside the App Sandbox. The first
 thing it asks for is your Home folder; see *Folder access* below.
 
@@ -26,7 +64,7 @@ thing it asks for is your Home folder; see *Folder access* below.
 
 DevSweep speaks English, German, Japanese, French and Spanish. It follows the
 Mac's language (or the per-app choice in System Settings ▸ General ▸ Language &
-Region); the Language button in the header (also View ▸ Language) switches it inside the app, which relaunches so every
+Region); the Language button in the toolbar (also View ▸ Language and DevSweep ▸ Settings) switches it inside the app, which relaunches so every
 string is resolved in the new language — nothing is moved or deleted by that.
 Folder names, tool names and paths are deliberately never translated: a
 DerivedData folder is called DerivedData in every language. Strings live in
@@ -38,7 +76,7 @@ ones get there.
 The App Store build is sandboxed, so it can read nothing until you grant it a
 folder. The welcome screen ends in a standard Open panel pointed one level above
 your Home folder, so granting Home is one click. The grant is stored as a
-security-scoped bookmark and survives relaunches; *Folders* in the header lists
+security-scoped bookmark and survives relaunches; *Folders* in the toolbar (and DevSweep ▸ Settings) lists
 every granted folder and lets you reveal or remove one.
 
 Granting only a subfolder (say `~/Projects`) still works, but only for project
@@ -307,9 +345,11 @@ your files:
   rescan on a fixture project.
 - `--live` scans the machine's actual caches in both modes and asserts every
   offered row passes the guard, none is a loose file, no row contains or
-  duplicates another, and streamed progress never overshoots.
+  duplicates another, and streamed progress never overshoots; the Large Files
+  walk of the real home stays out of `~/Library` and hidden folders, and the
+  storage breakdown adds up to the disk's used space.
 
-168 checks without `--live`, currently all green. The suite is a plain Swift
+291 checks without `--live` (317 with it), plus 53 in the UI test, currently all green.
 script with no XCTest; it compiles `Sources/Core` only. `--live` adds the
 real-machine scans and a second program, `Tests/Model`, that compiles the view
 model with the core and drives it headlessly: it moves a fixture row to the
@@ -318,6 +358,16 @@ undo survives a rescan, and Put Back restores it. The UI, the welcome sheet and
 real sandbox behaviour are covered by the manual checklist in
 [TESTING.md](TESTING.md). Run the suite after any change to `Sources/Core` or
 `ScanModel.swift`.
+
+`Scripts/test.sh --ui` adds the window itself: `Tests/UI/main.swift` puts the
+real ContentView and ScanModel in an offscreen NSWindow (no screen-recording
+permission needed), clicks the mode switch, types into the search field,
+sends arrow keys and Space, presses headings and buttons through the
+accessibility tree exactly as VoiceOver does, opens and cancels the confirm
+sheet, checks that no toolbar button overflows at the 900pt minimum width and
+that every control has a name, and writes PNG snapshots of every mode in light
+and dark (set `DEVSWEEP_UI_SNAPSHOTS` to keep them). Run it after any change to
+`Sources/App`.
 
 ## Layout
 

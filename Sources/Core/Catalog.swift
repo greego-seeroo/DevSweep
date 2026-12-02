@@ -4,27 +4,41 @@ import Foundation
 /// Everyday mode covers the caches any Mac accumulates — apps, logs, device
 /// backups — in language that doesn't assume you know what a toolchain is.
 enum Audience: String, CaseIterable {
+    /// The storage dashboard: where the disk went and what each tab can free.
+    /// Scans nothing it could delete.
+    case overview
     case developer
     case everyday
+    /// Big loose files in the folders you granted — installers, disk images,
+    /// archives, videos — plus where the rest of the disk went.
+    case files
 
     /// "System Data" is the name Settings ▸ Storage gives the bucket people are
     /// trying to shrink, so that is the word the switch uses.
     var label: String {
         switch self {
+        case .overview:
+            return String(localized: "Overview",
+                          comment: "Mode tab: the storage dashboard (where the disk space went, by category and app). Keep short.")
         case .developer:
             return String(localized: "Developer",
                           comment: "Mode tab: the scan for developer toolchains and build output. Keep short.")
         case .everyday:
             return String(localized: "System Data",
                           comment: "Mode tab: the scan for app caches, logs and device backups. Use the exact term macOS System Settings ▸ General ▸ Storage shows for 'System Data' in this language.")
+        case .files:
+            return String(localized: "Large Files",
+                          comment: "Mode tab: the scan for big loose files (installers, disk images, archives, videos) and the storage breakdown. Keep short; macOS Storage settings has a 'Large Files' tab with the same meaning.")
         }
     }
 
     /// SF Symbol shown next to the label in the mode switch.
     var icon: String {
         switch self {
+        case .overview: return "chart.pie.fill"
         case .developer: return "hammer.fill"
         case .everyday: return "internaldrive.fill"
+        case .files: return "doc.fill"
         }
     }
 }
@@ -96,6 +110,18 @@ enum Catalog {
         "App caches",
         "Logs & diagnostics",
         "iPhone & iPad backups",
+        // Large Files mode's groups (see `FileKind`).
+        "Unfinished downloads",
+        "Older versions",
+        "Installers & disk images",
+        "Archives",
+        "Videos",
+        "Audio",
+        "Photos & images",
+        "Documents",
+        "Virtual machines",
+        "AI models",
+        "Other large files",
     ]
 
     /// The heading shown for a group. Group names are stable English keys —
@@ -128,6 +154,17 @@ enum Catalog {
         case "App caches": return String(localized: "App caches", comment: "Group heading in System Data mode: caches written by ordinary apps.")
         case "Logs & diagnostics": return String(localized: "Logs & diagnostics", comment: "Group heading in System Data mode.")
         case "iPhone & iPad backups": return String(localized: "iPhone & iPad backups", comment: "Group heading in System Data mode: device backups made by Finder.")
+        case "Unfinished downloads": return String(localized: "Unfinished downloads", comment: "Group heading in Large Files mode: browser downloads that never completed (.crdownload, .part, .download).")
+        case "Older versions": return String(localized: "Older versions", comment: "Group heading in Large Files mode: files that sit next to a newer version of themselves (e.g. App-1.2.pkg beside App-1.3.pkg).")
+        case "Installers & disk images": return String(localized: "Installers & disk images", comment: "Group heading in Large Files mode: .pkg, .dmg and .iso files.")
+        case "Archives": return String(localized: "Compressed archives", comment: "Group heading in Large Files mode: .zip, .tar.gz, .7z and similar compressed archives.")
+        case "Videos": return String(localized: "Videos", comment: "Group heading in Large Files mode: movie files.")
+        case "Audio": return String(localized: "Audio", comment: "Group heading in Large Files mode: sound and music files.")
+        case "Photos & images": return String(localized: "Photos & images", comment: "Group heading in Large Files mode: photos, RAW files and layered images.")
+        case "Documents": return String(localized: "Documents", comment: "Group heading in Large Files mode: PDFs, presentations and office documents.")
+        case "Virtual machines": return String(localized: "Virtual machines", comment: "Group heading in Large Files mode: virtual machine disks and images.")
+        case "AI models": return String(localized: "AI models", comment: "Group heading in Large Files mode: downloaded machine-learning model files (.gguf, .safetensors…).")
+        case "Other large files": return String(localized: "Other large files", comment: "Group heading in Large Files mode: big files that fit no other group.")
         default: return name
         }
     }

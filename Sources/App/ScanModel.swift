@@ -28,6 +28,79 @@ final class ScanModel: ObservableObject {
     /// The boot volume, and whatever is still sitting in the Trash unemptied.
     @Published var disk: DiskSpace? = DiskSpace.current()
     @Published var trashBytes: Int64 = 0
+    /// False when macOS refuses to let DevSweep look inside the Trash. Then
+    /// `trashBytes` is only what DevSweep itself moved there.
+    @Published var trashReadable = true
+
+    /// Bytes DevSweep has moved to the Trash and not seen emptied since —
+    /// the best figure available when the Trash cannot be read.
+    private var movedToTrash: Int64 {
+        get { Int64(UserDefaults.standard.integer(forKey: "devsweep.movedToTrash")) }
+        set { UserDefaults.standard.set(Int(max(0, newValue)), forKey: "devsweep.movedToTrash") }
+    }
+    /// ~/.Trash's directory size right after DevSweep's last move.
+    private var trashSizeAfterMove: Int64 {
+        get { Int64(UserDefaults.standard.integer(forKey: "devsweep.trashSizeAfterMove")) }
+        set { UserDefaults.standard.set(Int(newValue), forKey: "devsweep.trashSizeAfterMove") }
+    }
+
+    /// Turns a Trash measurement into what the window shows. A refused read
+    /// falls back to what DevSweep moved there, forgotten once the Trash
+    /// directory shrinks back to its emptied size.
+    func applyTrash(measured: Int64?) {
+        if let measured {
+            trashReadable = true
+            trashBytes = measured
+            if measured == 0 { movedToTrash = 0 }
+            return
+        }
+        trashReadable = false
+        if let dir = Scanner.trashDirectorySize(),
+           dir <= Scanner.emptyTrashDirectorySize, dir < trashSizeAfterMove {
+            movedToTrash = 0
+        }
+        trashBytes = movedToTrash
+    }
+
+    /// Where the used disk space went, by category and app. Measured by the
+    /// Overview; the last measurement is remembered across launches.
+    @Published var breakdown: StorageBreakdown?
+    @Published var breakdownDate: Date?
+
+    /// What each cleaning tab found the last time it scanned — the Overview's
+    /// cards. Missing for a tab that has never scanned.
+    @Published var summaries: [Audience: CleanupSummary] = [:]
+
+    // MARK: List state shared with the menu bar
+
+    /// Groups folded away in the list. Keyed by group name.
+    @Published var collapsed: Set<String> = []
+    /// View ▸ Safety Filter: show only rows with this tag.
+    @Published var filter: SafetyTag? = nil
+    /// The Move to Trash confirmation is on screen.
+    @Published var confirming = false
+    /// A prune tool waiting for its confirmation alert.
+    @Published var pendingPrune: PruneTool?
+    /// The search field has keyboard focus — ⌘⌫ then edits text, not files.
+    @Published var searchFocused = false
+    /// Protected rows are hidden unless asked for; they can never be ticked.
+    @Published var showProtected = UserDefaults.standard.bool(forKey: "devsweep.showProtected") {
+        didSet { UserDefaults.standard.set(showProtected, forKey: "devsweep.showProtected") }
+    }
+
+    /// Opens the confirmation for the current selection, when there is one.
+    func requestTrash() {
+        guard !selected.isEmpty, !cleaning else { return }
+        confirming = true
+    }
+
+    /// Speaks a sentence to VoiceOver users; silent otherwise.
+    func announce(_ text: String) {
+        #if canImport(AppKit)
+        NSAccessibility.post(element: NSApp as Any, notification: .announcementRequested,
+                             userInfo: [.announcement: text, .priority: NSAccessibilityPriorityLevel.high.rawValue])
+        #endif
+    }
 
     /// Folders the project walker is told to stay out of. Empty by default: the
     /// walk covers your whole home directory and takes about a second, so there is
@@ -36,7 +109,7 @@ final class ScanModel: ObservableObject {
 
     /// Which catalog the scan runs against: developer tooling, or the everyday
     /// caches (apps, logs, device backups) any Mac accumulates.
-    @Published private(set) var audience: Audience = .developer
+    @Published private(set) var audience: Audience = .overview
 
     private let excludedKey = "excludedFolders"
     private let audienceKey = "audience"
@@ -66,8 +139,26 @@ final class ScanModel: ObservableObject {
         // Last time's results, so the window has rows the moment it opens. The
         // scan that follows refreshes them in place.
         if SandboxAccess.hasAccess { showRemembered(for: audience) }
+        if let storage = ScanCache.loadStorage() {
+            breakdown = storage.breakdown
+            breakdownDate = storage.date
+        }
+        refreshSummaries()
 
         watchTrash()
+    }
+
+    /// Re-reads what every cleaning tab found last time, for the Overview.
+    func refreshSummaries() {
+        var found: [Audience: CleanupSummary] = [:]
+        for mode in Audience.allCases where mode != .overview {
+            if mode == audience, let date = lastScanDate {
+                found[mode] = CleanupSummary(groups: groups, date: date)
+            } else if let remembered = ScanCache.load(audience: mode) {
+                found[mode] = CleanupSummary(groups: remembered.groups, date: remembered.date)
+            }
+        }
+        summaries = found
     }
 
     /// Puts the remembered rows for a mode on screen, if there are any.
@@ -91,6 +182,7 @@ final class ScanModel: ObservableObject {
         userPickedAudience = true
         UserDefaults.standard.set(new.rawValue, forKey: audienceKey)
         selected.removeAll()
+        filter = nil
         // The old mode's rows must not linger while the new mode loads — clear
         // now, then show what the new mode found last time, if anything, so
         // the switch is instant and the scan refreshes rows in place.
@@ -198,9 +290,62 @@ final class ScanModel: ObservableObject {
                 item.deletableLeaves.forEach { selected.insert($0.id) }
             }
         }
+        // Unfold every group that now holds ticked rows, so nothing about to
+        // be moved is out of sight.
+        collapsed.subtract(groups.filter { isSelected($0) || isPartiallySelected($0) }.map(\.name))
+        announce(String(localized: "Selected \(selectedItems.count) items — \(Fmt.size(selectedBytes))",
+                        comment: "VoiceOver announcement after Select everything safe. %1$lld items, %2$@ size."))
     }
 
     func clearSelection() { selected.removeAll() }
+
+    // MARK: Whole groups
+
+    /// The rows a group's checkbox acts on.
+    func leaves(of group: ScanGroup) -> [ScanItem] {
+        group.items.flatMap(\.deletableLeaves)
+    }
+
+    /// True when every removable row of the group is ticked.
+    func isSelected(_ group: ScanGroup) -> Bool {
+        let ids = leaves(of: group).map(\.id)
+        return !ids.isEmpty && ids.allSatisfy(selected.contains)
+    }
+
+    /// True when some, but not all, of the group's rows are ticked.
+    func isPartiallySelected(_ group: ScanGroup) -> Bool {
+        let ids = leaves(of: group).map(\.id)
+        return ids.contains(where: selected.contains) && !ids.allSatisfy(selected.contains)
+    }
+
+    /// Ticks every removable row of a group, or unticks them all when every
+    /// one is already ticked. "Delete all of ZotulaAgent" is this, then the
+    /// main button.
+    func toggle(_ group: ScanGroup) {
+        let ids = leaves(of: group).map(\.id)
+        if !ids.isEmpty && ids.allSatisfy(selected.contains) {
+            selected.subtract(ids)
+        } else {
+            selected.formUnion(ids)
+        }
+    }
+
+    /// Unticks a product's newest build, leaving every other choice as it was
+    /// — the confirm sheet's "Keep the newest".
+    func keepNewest(in group: ScanGroup) {
+        for item in group.items where item.tag == .review {
+            selected.subtract(item.deletableLeaves.map(\.id))
+        }
+    }
+
+    /// Ticks the group's Safe rows and unticks the rest — for a product,
+    /// every build but the newest, even if the newest was ticked before.
+    func selectSafe(in group: ScanGroup) {
+        for item in group.items {
+            let ids = item.deletableLeaves.map(\.id)
+            if item.tag == .safe { selected.formUnion(ids) } else { selected.subtract(ids) }
+        }
+    }
 
     // MARK: - Scanning
 
@@ -249,7 +394,18 @@ final class ScanModel: ObservableObject {
         scanCancel = cancel
 
         Task.detached(priority: .userInitiated) {
-            var result = runCatalog
+            var result: [ScanGroup]
+            if audience == .overview {
+                // The dashboard lists nothing to delete; it measures below.
+                result = []
+            } else if audience == .files {
+                // Big loose files in the granted folders, not a catalog.
+                await MainActor.run {
+                    self.status = String(localized: "Looking for large files…", comment: "Status while the granted folders are walked for big files in Large Files mode.")
+                }
+                result = Scanner.scanLargeFiles(roots: projectRoots, cancel: cancel)
+            } else {
+            result = runCatalog
                 ? Scanner.scanCatalog(audience: audience, cancel: cancel, onProgress: { partial, done, total, waiting in
                     Task { @MainActor in
                         guard self.scanning, !cancel.isCancelled else { return }
@@ -261,6 +417,7 @@ final class ScanModel: ObservableObject {
                     }
                 })
                 : []
+            }
 
             // A cancelled scan publishes nothing and skips straight to winding
             // down — its numbers belong to a mode the user has already left.
@@ -269,10 +426,26 @@ final class ScanModel: ObservableObject {
                 let trash = Scanner.trashSize()
                 await MainActor.run {
                     self.disk = space
-                    self.trashBytes = trash
+                    self.applyTrash(measured: trash)
                     self.lastTrashMtime = Self.trashMtime()
                     if audience == .developer {
                         self.status = String(localized: "Scanning your projects…", comment: "Status while the project folders are walked for build output.")
+                    }
+                }
+            }
+
+            // The Overview measures where the disk went.
+            if audience == .overview, !cancel.isCancelled {
+                await MainActor.run {
+                    self.status = String(localized: "Measuring storage by category…", comment: "Status while the Overview measures storage by category and app.")
+                }
+                let fallback = await MainActor.run { self.trashReadable ? 0 : self.trashBytes }
+                let breakdown = Scanner.storageBreakdown(disk: DiskSpace.current(), trashFallback: fallback, cancel: cancel)
+                if let breakdown, !cancel.isCancelled { ScanCache.saveStorage(breakdown) }
+                await MainActor.run {
+                    if !cancel.isCancelled, let breakdown {
+                        self.breakdown = breakdown
+                        self.breakdownDate = Date()
                     }
                 }
             }
@@ -291,9 +464,17 @@ final class ScanModel: ObservableObject {
                     let stillValid = Set(scanned.flatMap(\.items).flatMap(\.deletableLeaves).map(\.id))
                     self.selected.formIntersection(stillValid)
                     self.groups = scanned
-                    self.status = String(localized: "Scanned \(scanned.count) categories.", comment: "Status after a scan. %lld is the number of groups found.")
+                    if audience == .overview {
+                        self.status = String(localized: "Storage measured.", comment: "Status after the Overview has measured the disk.")
+                    } else if audience == .files {
+                        let n = scanned.reduce(0) { $0 + $1.items.count }
+                        self.status = String(localized: "Found \(n) large or leftover files.", comment: "Status after a Large Files scan. %lld is the number of files found: big files, old installers, unfinished downloads.")
+                    } else {
+                        self.status = String(localized: "Scanned \(scanned.count) categories.", comment: "Status after a scan. %lld is the number of groups found.")
+                    }
                     self.lastScanDate = Date()
-                    ScanCache.save(scanned, audience: audience)
+                    if audience != .overview { ScanCache.save(scanned, audience: audience) }
+                    self.refreshSummaries()
 
                     // A Developer scan that found literally nothing, on a machine
                     // whose user never touched the tabs, means this isn't a
@@ -308,6 +489,7 @@ final class ScanModel: ObservableObject {
                     }
                 }
                 self.scanning = false
+                if !cancel.isCancelled { self.announce(self.status) }
                 if self.rescanQueued {
                     self.rescanQueued = false
                     self.rescan()
@@ -344,17 +526,26 @@ final class ScanModel: ObservableObject {
             let trash = Scanner.trashSize()
             await MainActor.run {
                 let moved = Set(report.movedURLs.map(\.path))
-                self.lastReport = report
+                // A move that moved nothing must not replace the record Put
+                // Back needs for the previous cleanup.
+                if report.moved > 0 || self.lastReport == nil { self.lastReport = report }
                 self.remove(paths: moved)
                 if self.scanning { self.removedDuringScan.formUnion(moved) }
                 self.disk = space
-                self.trashBytes = trash
+                if report.freed > 0 {
+                    self.movedToTrash += report.freed
+                    self.trashSizeAfterMove = Scanner.trashDirectorySize() ?? 0
+                }
+                self.applyTrash(measured: trash)
                 self.lastTrashMtime = Self.trashMtime()
                 self.cleaning = false
                 self.cleaningStatus = nil
-                if !self.scanning {
-                    self.status = String(localized: "Moved \(report.moved) items to the Trash.", comment: "Status after a move. %lld is the number of items.")
-                }
+                let done = report.moved > 0
+                    ? String(localized: "Moved \(report.moved) items to the Trash.", comment: "Status after a move. %lld is the number of items.")
+                    : String(localized: "Nothing was moved: \(report.failures.count) items could not go to the Trash.",
+                             comment: "Status when a move failed for every item. %lld is the number of items.")
+                if !self.scanning || report.moved == 0 { self.status = done }
+                self.announce(done)
             }
         }
     }
@@ -370,12 +561,17 @@ final class ScanModel: ObservableObject {
         Task.detached(priority: .userInitiated) {
             let result = Scanner.restore(report)
             await MainActor.run {
+                // What went back is no longer in the Trash; the directory's new
+                // size is the baseline for noticing it being emptied.
+                self.movedToTrash -= result.restoredBytes
+                self.trashSizeAfterMove = Scanner.trashDirectorySize() ?? self.trashSizeAfterMove
                 self.cleaning = false
                 self.cleaningStatus = nil
                 let putBack = String(localized: "Put back \(result.restored) items.", comment: "Status after Put Back. %lld is the number of items restored.")
                 self.status = result.skipped == 0
                     ? putBack
                     : putBack + " " + String(localized: "\(result.skipped) could not go back.", comment: "Appended to the Put Back status when some items could not be restored. %lld is that number.")
+                self.announce(self.status)
                 self.rescan()
             }
         }
@@ -387,8 +583,11 @@ final class ScanModel: ObservableObject {
         groups = groups.removing(paths: paths)
         let stillValid = Set(groups.flatMap(\.items).flatMap(\.deletableLeaves).map(\.id))
         selected.formIntersection(stillValid)
-        // Keep the remembered scan honest about what is gone.
-        ScanCache.save(groups, audience: audience)
+        // Keep the remembered scan honest about what is gone — but not while
+        // a first scan is still streaming in (its final result is saved when
+        // it ends), and without making old rows look freshly scanned.
+        if !scanning { ScanCache.save(groups, audience: audience, date: lastScanDate ?? Date()) }
+        refreshSummaries()
     }
 
     /// What the status line says as a scan starts: a plain "Measuring" on an
@@ -418,17 +617,18 @@ final class ScanModel: ObservableObject {
         // so an unchanged mtime means the last measurement still holds.
         let knownMtime = lastTrashMtime
         let knownBytes = trashBytes
+        let knownReadable = trashReadable
 
         Task.detached(priority: .utility) {
             let fm = FileManager.default
             let gone = Set(candidates.filter { !fm.fileExists(atPath: $0) })
             let space = DiskSpace.current()
             let mtime = Self.trashMtime()
-            let trash = (mtime != nil && mtime == knownMtime) ? knownBytes : Scanner.trashSize()
+            let trash: Int64? = (mtime != nil && mtime == knownMtime && knownReadable) ? knownBytes : Scanner.trashSize()
             await MainActor.run {
                 self.remove(paths: gone)
                 self.disk = space
-                self.trashBytes = trash
+                self.applyTrash(measured: trash)
                 self.lastTrashMtime = mtime
                 self.refreshing = false
                 self.scheduleDiskRecheck()

@@ -726,7 +726,10 @@ struct Catalog_ {
     let strings: [String: [String: Any]]
 }
 func loadCatalog(_ name: String) -> Catalog_? {
-    let url = URL(fileURLWithPath: "Resources/\(name).xcstrings")
+    // Scripts/test.sh syncs a copy of the catalog with the current sources, so
+    // strings added to the code but missing from the catalog are counted too.
+    let synced = ProcessInfo.processInfo.environment["DEVSWEEP_SYNCED_CATALOG"]
+    let url = URL(fileURLWithPath: name == "Localizable" && synced != nil ? synced! : "Resources/\(name).xcstrings")
     guard let data = try? Data(contentsOf: url),
           let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
           let strings = root["strings"] as? [String: [String: Any]]
@@ -801,6 +804,194 @@ check(SafetyTag.allCases.allSatisfy { !$0.label.isEmpty && !$0.headline.isEmpty 
 check(Catalog.groupOrder.allSatisfy { !Catalog.groupDisplayName($0).isEmpty }, "every group has a display name")
 check(Catalog.groupDisplayName("Project artifacts") == "Project artifacts", "group display names fall back to the key")
 
+// MARK: - 6e. Large Files mode: leftovers, old versions, unfinished downloads
+
+section("Large files")
+
+// What a file is, by extension.
+check(FileKind.of(URL(fileURLWithPath: "/x/App-1.2.pkg")) == .installers, "a .pkg is an installer")
+check(FileKind.of(URL(fileURLWithPath: "/x/App.DMG")) == .installers, "extensions compare case-insensitively")
+check(FileKind.of(URL(fileURLWithPath: "/x/movie.mov")) == .videos, "a .mov is a video")
+check(FileKind.of(URL(fileURLWithPath: "/x/model.gguf")) == .models, "a .gguf is an AI model")
+check(FileKind.of(URL(fileURLWithPath: "/x/setup.zip.crdownload")) == .partial, "a .crdownload is an unfinished download")
+check(FileKind.of(URL(fileURLWithPath: "/x/notes")) == .other, "no extension is other")
+check(FileKind.allCases.allSatisfy { Catalog.groupOrder.contains($0.rawValue) }, "every file kind has a group slot")
+
+// Version parsing: the number that tells copies apart, and nothing else.
+let zk = Scanner.versionKey("ZotulaAgent-0.15.2-dev.pkg")
+check(zk?.stem == "zotulaagent-#-dev.pkg" && zk?.version.numbers == [0, 15, 2], "version split out of an installer name")
+check(Scanner.versionKey("Xcode_v16.4.xip")?.version.numbers == [16, 4], "a leading v is part of the version")
+check(Scanner.versionKey("IMG_1234.jpg") == nil, "a plain counter is not a version")
+check(Scanner.versionKey("report.pdf") == nil, "no number, no version")
+// Found in QA: these all went wrong once.
+check(Scanner.versionKey("Screen Recording 2026-12-02 at 17.52.01.mov") == nil, "a timestamp in a dated name is not a version")
+check(Scanner.versionKey("Bildschirmfoto 2026-12-02 um 09.15.30.png") == nil, "nor in another language")
+check(Scanner.versionKey("App-1.2.pkg")!.version == Scanner.versionKey("App-1.2.0.pkg")!.version, "1.2 and 1.2.0 are the same version")
+check(Scanner.versionKey("App-2.0-beta.1.pkg")!.version < Scanner.versionKey("App-2.0.pkg")!.version, "a beta comes before its release")
+check(Scanner.versionKey("App-1.9.pkg")!.version < Scanner.versionKey("App-1.10.pkg")!.version, "1.10 is after 1.9")
+check(Scanner.versionKey("ubuntu-24.04-desktop.iso")?.version.label == "24.04", "a version keeps its leading zeros for display")
+check(Scanner.versionKey("Xcode_16.xip", allowSingle: true)?.version.numbers == [16], "an installer may carry a one-number version")
+check(Scanner.versionKey("Xcode_16.xip") == nil, "other files may not")
+check(Scanner.productName("Xcode_16.xip") == "Xcode", "a one-number version is not part of the product name")
+check(Scanner.productFamily(URL(fileURLWithPath: "/a/Setup.dmg")) != Scanner.productFamily(URL(fileURLWithPath: "/b/Setup.dmg")),
+      "generic or unversioned names never join across folders")
+check(Scanner.productFamily(URL(fileURLWithPath: "/a/Tool-1.0.pkg")) == Scanner.productFamily(URL(fileURLWithPath: "/b/Tool-2.0.dmg")),
+      "a versioned product joins across folders and wrappers")
+let mixedBuilds = Scanner.arrangeProduct([
+    (URL(fileURLWithPath: "/a/Tool-1.0.pkg"), 1, "/a", nil),
+    (URL(fileURLWithPath: "/a/Tool-2.0.pkg"), 1, "/a", nil),
+    (URL(fileURLWithPath: "/a/Tool.pkg"), 1, "/a", nil),
+])
+check(mixedBuilds.items.first { $0.title == "Tool.pkg" }?.tag == .review, "a build with no version is never assumed older")
+check(mixedBuilds.items.first { $0.title == "Tool-1.0.pkg" }?.tag == .safe && mixedBuilds.newest == "2.0", "the versioned older build is Safe")
+
+let dist = URL(fileURLWithPath: "/u/dist")
+let older = Scanner.olderVersions(of: [
+    dist.appendingPathComponent("App-0.9.0.pkg"),
+    dist.appendingPathComponent("App-0.10.0.pkg"),   // newest: 10 > 9 numerically
+    dist.appendingPathComponent("App-0.7.1.dmg"),    // same product, other wrapper
+    dist.appendingPathComponent("App-0.8.0-local.pkg"),  // a different build flavour
+    URL(fileURLWithPath: "/u/other/App-0.1.0.pkg"),  // another folder
+])
+check(older["/u/dist/App-0.9.0.pkg"] == "App-0.10.0.pkg", "versions compare numerically, not as text")
+check(older["/u/dist/App-0.10.0.pkg"] == nil, "the newest version is never offered as old")
+check(older["/u/dist/App-0.7.1.dmg"] == "App-0.10.0.pkg", "a .dmg and a .pkg of one product are one family")
+check(older["/u/dist/App-0.8.0-local.pkg"] == nil, "a differently-named build is its own family")
+check(older["/u/other/App-0.1.0.pkg"] == nil, "families never span folders")
+
+// The walk, on fixtures, with thresholds scaled down.
+fixture("lf/dist/Tool-1.2.0.pkg", bytes: 120_000)
+fixture("lf/dist/Tool-1.3.0.pkg", bytes: 120_000)
+fixture("lf/small.pkg", bytes: 8_000)                 // under the leftover floor
+fixture("lf/big/video.mov", bytes: 600_000)
+fixture("lf/notbig/clip.mov", bytes: 120_000)         // above leftover, below large: videos need large
+fixture("lf/get.zip.crdownload", bytes: 5_000)        // unfinished: any size
+fixture("lf/Safari.download/data.bin", bytes: 30_000) // Safari's folder-shaped download
+fixture("lf/.hidden/secret.mov", bytes: 600_000)
+fixture("lf/web/node_modules/dep/huge.bin", bytes: 600_000)
+fixture("lf/sdk/bin/cache/engine.jar", bytes: 600_000)
+fixture("lf/mirror.git/objects/pack/p.pack", bytes: 600_000)
+fixture("lf/App.app/Contents/Resources/asset.bin", bytes: 600_000)
+
+let lfRoot = fixtureRoot.appendingPathComponent("lf")
+let lfGroups = Scanner.scanLargeFiles(roots: [lfRoot], minBytes: 500_000, leftoverBytes: 100_000)
+let lfItems = lfGroups.flatMap(\.items)
+let lfNames = Set(lfItems.map(\.title))
+func lfGroup(_ name: String) -> Set<String> {
+    Set(lfGroups.first { $0.name == name }?.items.map(\.title) ?? [])
+}
+let toolGroup = lfGroups.first { $0.name == "installer:tool" }
+check(toolGroup?.title == "Tool", "installers of one product get a heading named after it")
+check(toolGroup?.items.map(\.title) == ["Tool-1.3.0.pkg", "Tool-1.2.0.pkg"], "a product lists newest first")
+check(toolGroup?.subtitle?.contains("2") == true && toolGroup?.subtitle?.contains("1.3.0") == true, "the product line counts files and names the newest")
+check(lfGroup("Older versions").isEmpty, "installers never land in Older versions")
+check(lfGroup("Installers & disk images").isEmpty, "a product's installers are not repeated under installers")
+check(lfGroup("Videos") == ["video.mov"], "a big video is found, a small one is not")
+check(lfGroup("Unfinished downloads") == ["get.zip.crdownload", "Safari.download"], "unfinished downloads of any size, file or folder")
+check(!lfNames.contains("small.pkg"), "an installer under the floor is left out")
+check(!lfNames.contains("secret.mov"), "hidden folders are not walked")
+check(!lfNames.contains("huge.bin"), "dependency trees are not walked")
+check(!lfNames.contains("engine.jar"), "SDK caches are not walked")
+check(!lfNames.contains("p.pack"), "bare git repositories are not walked")
+check(!lfNames.contains("asset.bin"), "the inside of an app bundle is not walked")
+check(lfItems.allSatisfy { SafetyGuard.isDeletable($0.url) }, "every large-file row passes the guard")
+check(lfItems.first { $0.title == "Tool-1.2.0.pkg" }?.tag == .safe, "an old installer beside a newer one is Safe")
+check(lfItems.first { $0.title == "Tool-1.3.0.pkg" }?.tag == .review, "the newest installer is Review, never pre-selected")
+check(lfItems.first { $0.title == "video.mov" }?.tag == .review, "your own files are Review, never Safe")
+check(lfItems.first { $0.title == "get.zip.crdownload" }?.tag == .safe, "an unfinished download is Safe")
+check(lfItems.first { $0.title == "Safari.download" }.map { $0.bytes >= 30_000 } == true, "a folder download is measured whole")
+check(lfGroups.allSatisfy { g in zip(g.items, g.items.dropFirst()).allSatisfy { $0.bytes >= $1.bytes } }, "biggest first within each group")
+let cancelled = CancelFlag(); cancelled.cancel()
+check(Scanner.scanLargeFiles(roots: [lfRoot], minBytes: 1, cancel: cancelled).isEmpty, "a cancelled walk returns nothing")
+
+// Product names: what an installer heading is called.
+check(Scanner.productName("ZotulaAgent-0.15.2-dev.pkg") == "ZotulaAgent", "product name stops at the version")
+check(Scanner.productName("ZotulaAgent-0.7.9-local.pkg") == "ZotulaAgent", "build flavours share a product")
+check(Scanner.productName("node-v20.1.0-darwin-arm64.pkg") == "node", "a leading v belongs to the version")
+check(Scanner.productName("Xcode_16.4.xip") == "Xcode", "underscores are trimmed")
+check(Scanner.productName("Docker (1).dmg") == "Docker", "a Finder copy suffix is dropped")
+check(Scanner.productName("1.2.3.pkg") == "1.2.3", "a bare version keeps its name")
+
+// Products across folders, mixed wrappers, no versions.
+fixture("prod/a/Widget-2.0.dmg", bytes: 120_000)
+fixture("prod/b/Widget-2.0.pkg", bytes: 120_000)        // same version, other wrapper, other folder
+fixture("prod/b/Widget-1.9.pkg", bytes: 120_000)
+fixture("prod/c/Thing.dmg", bytes: 120_000)
+fixture("prod/c/Thing (1).dmg", bytes: 120_000)        // a Finder duplicate, no version
+fixture("prod/c/Solo-1.0.pkg", bytes: 120_000)         // a lone installer
+let prodGroups = Scanner.scanLargeFiles(roots: [fixtureRoot.appendingPathComponent("prod")], minBytes: 500_000, leftoverBytes: 100_000)
+let widget = prodGroups.first { $0.name == "installer:widget" }
+check(widget?.items.count == 3, "a product spans folders and wrappers")
+check(widget?.items.filter { $0.tag == .review }.map(\.title).sorted() == ["Widget-2.0.dmg", "Widget-2.0.pkg"],
+      "every wrapper of the newest version is kept as newest")
+check(widget?.items.first { $0.title == "Widget-1.9.pkg" }?.tag == .safe, "older builds of a product are Safe")
+let thing = prodGroups.first { $0.title == "Thing" }
+check(thing?.items.count == 2 && thing?.items.filter { $0.tag == .review }.count == 1,
+      "unversioned duplicates keep exactly one as newest")
+check(prodGroups.first { $0.name == "Installers & disk images" }?.items.map(\.title) == ["Solo-1.0.pkg"],
+      "a lone installer stays under installers")
+check(prodGroups.first.map { $0.name.hasPrefix("installer:") } == true, "product headings come before the kinds")
+
+// A product that loses its newest build re-picks one among what is left.
+let threeBuilds = Scanner.scanLargeFiles(roots: [fixtureRoot.appendingPathComponent("prod")], minBytes: 500_000, leftoverBytes: 100_000)
+if let w = threeBuilds.first(where: { $0.name == "installer:widget" }) {
+    let newestIDs = Set(w.items.filter { $0.tag == .review }.map(\.id))
+    let after = [w].removing(paths: newestIDs).first
+    check(after?.items.count == 1 && after?.items.first?.tag == .review,
+          "after the newest builds go, the last build left is the newest, not Safe")
+    check(after?.subtitle?.contains("1") == true && after?.subtitle?.contains("1.9") == true, "and the heading recounts")
+}
+
+// Groups keep their headings through the list's in-place edits.
+let titled = [ScanGroup(name: "installer:x", items: [ScanItem(title: "x-1.pkg", note: "", url: h("x-1.pkg"), tag: .safe, bytes: 5),
+                                                      ScanItem(title: "x-2.pkg", note: "", url: h("x-2.pkg"), tag: .review, bytes: 5)],
+                        title: "X", subtitle: "2 installers")]
+check(titled.removing(paths: [h("x-1.pkg").path]).first?.title == "X", "removing rows keeps a group's heading")
+check([ScanGroup(name: "installer:x", items: [])].merging(titled).first?.subtitle == "2 installers", "merging takes the fresh heading")
+
+// The dashboard's remembered measurement round-trips.
+let storageDir = fixtureRoot.appendingPathComponent("storage-cache")
+let sampleBreakdown = StorageBreakdown(slices: [StorageSlice(key: "macOS", bytes: 10), StorageSlice(key: "System", bytes: 5)],
+                                       used: 15, total: 100, purgeable: 3,
+                                       apps: [AppUsage(name: "A", url: URL(fileURLWithPath: "/Applications/A.app"), bytes: 7)],
+                                       library: [FolderUsage(name: "Caches", url: h("Library/Caches"), bytes: 2)])
+ScanCache.saveStorage(sampleBreakdown, in: storageDir)
+check(ScanCache.loadStorage(in: storageDir)?.breakdown == sampleBreakdown, "the storage measurement is remembered")
+check(sampleBreakdown.free == 85 && sampleBreakdown.bytes("System") == 5 && sampleBreakdown.bytes("Music") == 0, "breakdown helpers")
+
+// What a tab's remembered scan is worth, for the Overview cards.
+let summary = CleanupSummary(groups: [ScanGroup(name: "G", items: [
+    ScanItem(title: "s", note: "", url: h("s"), tag: .safe, bytes: 10),
+    ScanItem(title: "r", note: "", url: h("r"), tag: .review, bytes: 20),
+    ScanItem(title: "p", note: "", url: h("p"), tag: .never, bytes: 40)])], date: Date())
+check(summary.bytes == 30 && summary.safe == 10, "a cleanup summary counts Safe and Review, never Protected")
+
+// The system's own volumes, read the way df reads them.
+if let system = Volumes.used(at: "/") {
+    check(system > 1_000_000_000, "the macOS system volume reports its own usage (\(Fmt.size(system)))")
+    check(Volumes.used(at: "/Users") == nil, "a folder that is not a mount point reports nothing")
+    if let data = Volumes.used(at: "/System/Volumes/Data"), let container = Volumes.containerUsed() {
+        check(data + system <= container, "volumes add up to no more than their container")
+    }
+}
+check(Audience.allCases.first == .overview, "the Overview is the first tab")
+
+// The Trash: macOS refuses to list it without Full Disk Access. A refusal
+// must read as "unknown", never as "empty".
+let trashListable = (try? fm.contentsOfDirectory(atPath: SafetyGuard.trash.path)) != nil
+if trashListable {
+    check(Scanner.trashSize() != nil, "a listable Trash is measured")
+} else {
+    check(Scanner.trashSize() == nil, "a Trash macOS will not list is unknown, not empty")
+}
+check(Scanner.trashDirectorySize().map { $0 >= 64 } ?? true, "the Trash directory entry can be stat'ed")
+check(StorageSlice.keys.contains("Documents") && !StorageSlice.keys.contains("Library"),
+      "storage categories follow macOS Settings")
+check(StorageSlice.keys.allSatisfy { !StorageSlice(key: $0, bytes: 1).title.isEmpty }, "every Settings category has a title")
+
+// Measuring the real home is slow; the full breakdown is checked with --live.
+check(StorageSlice.keys.allSatisfy { !StorageSlice(key: $0, bytes: 1).title.isEmpty }, "every storage slice has a title")
+
 // MARK: - 7. Live checks (--live): this machine's real scan
 
 if CommandLine.arguments.contains("--live") {
@@ -808,6 +999,28 @@ if CommandLine.arguments.contains("--live") {
 
     let groups = Scanner.scanCatalog()
     check(!groups.isEmpty, "catalog scan finds something on a dev machine")
+
+    // Large Files on the real home folder.
+    let realLarge = Scanner.scanLargeFiles(roots: [home])
+    let realLargeItems = realLarge.flatMap(\.items)
+    check(realLargeItems.allSatisfy { SafetyGuard.isDeletable($0.url) }, "every real large-file row passes the guard")
+    check(!realLargeItems.contains { $0.url.path.hasPrefix(home.path + "/Library/") }, "Large Files stays out of ~/Library")
+    check(!realLargeItems.contains { $0.url.path.dropFirst(home.path.count).contains("/.") }, "Large Files stays out of hidden folders")
+    if let disk = DiskSpace.current(), let b = Scanner.storageBreakdown(disk: disk) {
+        let sum = b.slices.reduce(0) { $0 + $1.bytes }
+        check(sum >= disk.used * 95 / 100 && sum <= max(b.used, disk.used) + disk.used / 20,
+              "storage slices add up to the used space (\(Fmt.size(sum)) vs \(Fmt.size(disk.used)))")
+        check(b.slices.allSatisfy { StorageSlice.keys.contains($0.key) }, "every slice is a known category")
+        check(b.slices.contains { $0.key == "Applications" }, "applications are measured")
+        check(b.slices.contains { $0.key == "macOS" }, "macOS is measured from its volumes")
+        check(b.slices.contains { $0.key == "Documents" }, "your own files are counted as Documents")
+        check(!b.slices.contains { $0.key == "Library" || $0.key == "Virtual memory" }, "no categories Settings does not have")
+        check(!b.apps.isEmpty && b.apps.allSatisfy { $0.url.pathExtension == "app" }, "apps are listed one by one")
+        check(zip(b.apps, b.apps.dropFirst()).allSatisfy { $0.bytes >= $1.bytes }, "apps biggest first")
+        check(!b.library.isEmpty, "Library folders are listed")
+    } else {
+        check(false, "storage breakdown measured")
+    }
 
     let leaves = groups.flatMap(\.items).flatMap(\.deletableLeaves)
     let blocked = leaves.filter { !SafetyGuard.isDeletable($0.url) }

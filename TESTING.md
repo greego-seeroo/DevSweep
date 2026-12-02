@@ -7,7 +7,9 @@ every release.
 
 ## Automated suite — `Scripts/test.sh --live`
 
-Status: **151 passing** without `--live` (2026-10-09, this machine). The live
+Status: **291+ passing** without `--live` (2026-12-02, this machine); `--live`
+adds the real-machine scans and the view-model harness, `--ui` the offscreen
+window test (53 checks). The live
 sections add a handful more; the suite prints the exact count at the end.
 The suite removes its fixture directory from `$HOME` when it finishes, and
 sweeps any left behind by an earlier crashed run.
@@ -34,21 +36,25 @@ sweeps any left behind by an earlier crashed run.
 | 11d | Friendly names | Bundle ids of installed apps become app names with the id kept as the note; ordinary and dot-folder names pass through; uninstalled bundle ids stay as-is |
 | 11e | User journey | End-to-end: scan a fixture project → every row has a size → clean all → rows disappear without rescan and folders are gone → Put Back restores everything with contents intact → a rescan offers them again |
 | 11f | Auto mode | An empty Developer scan on an untouched machine switches to System Data; a dev machine stays; an explicit user choice is never overridden; System Data never switches away |
+| 11g | Large files | File kinds by extension; version numbers split out of names (counters and dates are not versions); older versions compare numerically, a `.dmg` and `.pkg` of one product are one family, families never span folders or build flavours, the newest is never offered; the walk on fixtures finds big files, small installers and unfinished downloads (file or Safari folder) and skips hidden folders, dependency trees, SDK caches, bare git repos and app bundles; old installers and unfinished downloads are Safe, your own files Review; every row passes the guard; a cancelled walk returns nothing |
 | 12 | Live Developer scan | Real scan of this machine: every offered row passes the guard, no nesting, no duplicates, no loose files |
+| 12b | Live Large Files & storage | Large Files on the real home: every row passes the guard, nothing from `~/Library` or hidden folders; the storage breakdown's slices add up to the used space and include Applications |
 | 13 | Live System Data scan | Same guarantees as row 12 for Everyday mode; only everyday groups appear |
 | 14 | Live streaming | Partial results are emitted during measuring; progress counter never overshoots; final result complete |
 | 15 | Cleanup | The fixture directory is gone from `$HOME` |
-| 16 | Live view model | `Tests/Model/main.swift`, compiled with `ScanModel`: a fixture row under `~/.cache` streams in while the real scan is measuring, is ticked and moved to the Trash mid-scan, leaves the list at once, stays gone when the scan finishes, keeps its Put Back across a rescan, and comes back with its contents on Put Back; the finished scan is remembered so a new model opens with its rows (minus the trashed one) before scanning |
+| 16 | Live view model | `Tests/Model/main.swift`, compiled with `ScanModel`: a fixture row under `~/.cache` streams in while the real scan is measuring, is ticked and moved to the Trash mid-scan, leaves the list at once, stays gone when the scan finishes, keeps its Put Back across a rescan, and comes back with its contents on Put Back; the finished scan is remembered so a new model opens with its rows (minus the trashed one) before scanning; then Large Files mode on two fixture builds of one installer: the older is a Safe "Older versions" row, the newer stays with installers, Select everything safe picks only the old one, the breakdown is measured, and the old build round-trips through Trash and Put Back |
 
 ## Manual checklist — walk before release
 
 ### A. First run & intro
-- [ ] Delete the app's defaults (`defaults delete com.greego.devesweep`, or remove `~/Library/Containers/com.greego.devesweep/Data/Library/Preferences/com.greego.devesweep.plist`, or use a fresh account) and launch: the intro shows once, with **5 pages** — the new "Two sweeps in one" page explains Developer vs System Data.
+- [ ] Delete the app's defaults (`defaults delete com.greego.devesweep`, or remove `~/Library/Containers/com.greego.devesweep/Data/Library/Preferences/com.greego.devesweep.plist`, or use a fresh account) and launch: the intro shows once, with **6 pages** (language first) — the "Four views of your disk" page names Overview, Developer, System Data and Large Files.
 - [ ] Existing users (welcomeSeen v1) see the updated intro **once** after updating, then never again.
 - [ ] Skip works from any page; Get Started on the sandbox build flows straight into the folder-grant panel.
 
 ### B. Mode switch (the tabs)
-- [ ] Tabs show as a capsule with icons; the accent pill slides when switching.
+- [ ] The four tabs (Overview, Developer, System Data, Large Files) are a segmented control in their own row under the toolbar; ⌘1–⌘4 switch them. The toolbar holds Search, Folders (App Store build), Tools, Language and Rescan — none of them in the `»` overflow at 900 pt.
+- [ ] Overview: the disk card's categories add up to the used space; "Not measured: …" names the folders macOS keeps private without Full Disk Access; each card's button opens its tab; the Trash card says "Not visible" (or what DevSweep moved there) instead of "Empty" when macOS hides the Trash.
+- [ ] Large Files: every build of one installer sits under one product heading (newest first, newest Review, older Safe); the heading checkbox ticks the product, *Select all but newest* keeps the newest; ticking only the newest and pressing the main button shows "The newest … installer is selected too" with *Keep the newest*, which unticks it and ticks nothing else.
 - [ ] Switch to System Data: the developer rows clear **immediately** (never showing the old mode's data), rows stream in as they're measured.
 - [ ] Click the other tab **while measuring**: the scan stops within ~1 second and the new mode starts loading. No half-results from the old mode ever appear.
 - [ ] The chosen mode is remembered across quit/relaunch.
@@ -94,7 +100,9 @@ sweeps any left behind by an earlier crashed run.
 - [ ] System Data mode with only a subfolder granted behaves sensibly (catalog needs the Home grant).
 
 ### G. Accessibility & window
-- [ ] VoiceOver reads each row's checkbox as "Select ‹name›, selected/not selected", the disk gauge as "Disk space, X free of Y", and both tabs with their selected state.
+- [ ] VoiceOver stops once per row and reads "‹name›, ‹size›, ‹tag›" with "selected/not selected"; VO-Space ticks it; group headings read their name and count and say expanded/collapsed. The disk gauge reads "Disk space, X free of Y". Moves and Put Back are announced. (`Scripts/test.sh --ui` checks the names automatically.)
+- [ ] Keyboard: ⌘F focuses search, Escape clears it, Down arrow leaves it for the list; Up/Down move the outline cursor through every row (well past the first screen), Space ticks, Right/Left open and fold.
+- [ ] Reduce Motion on (System Settings ▸ Accessibility ▸ Display): groups, rows and bars change without animating.
 - [ ] Window at minimum size (900×620) and at larger text sizes: nothing clipped, including the new tabs.
 
 ### H. Performance sanity
@@ -119,7 +127,7 @@ keys out of the code, `Scripts/build.sh` compiles the catalog into
    Options ▸ App Language = *Double-Length Pseudolanguage*. Run. Header: no
    control is clipped at the 900 pt minimum width (shrink the window to it);
    the summary caption wraps to two lines instead of pushing the Rescan
-   button out; the segmented filter, tabs and Tools/Folders menus stay whole.
+   button out; the mode tabs and the toolbar's Search, Tools, Folders and Language stay whole (nothing in the `»` overflow).
    Footer: the main button grows, the Trash sentence wraps. Confirm sheet and
    welcome sheet: text wraps, nothing is cut, buttons stay visible. Repeat with
    *Right-to-Left Pseudolanguage*: layout mirrors (chevrons, badges on the
@@ -127,7 +135,7 @@ keys out of the code, `Scripts/build.sh` compiles the catalog into
    The same from the terminal:
    `open DevSweep.app --args -NSDoubleLocalizedStrings YES` and
    `open DevSweep.app --args -NSForceRightToLeftWritingDirection YES -AppleTextDirection YES`.
-2. **A real language.** Click the **Language** button (globe) in the header, or View ▸ Language, and pick Deutsch → the alert "Switch
+2. **A real language.** Click the **Language** button (globe) in the toolbar, or View ▸ Language, or DevSweep ▸ Settings, and pick Deutsch → the alert "Switch
    language to Deutsch?" appears in the *current* language (the switch has not
    happened yet) → Relaunch. The app quits and reopens in German with the remembered rows,
    `System Settings ▸ Language & Region ▸ Applications` is not touched. Walk

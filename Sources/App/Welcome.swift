@@ -232,7 +232,7 @@ private struct WelcomePage {
             WelcomePage(
                 icon: "globe",
                 title: LocalizedStringResource("Choose your language", comment: "Welcome sheet, first page title: the language choice."),
-                story: LocalizedStringResource("DevSweep restarts in the language you pick and brings you right back here. You can change it any time with the Language button at the top of the window.",
+                story: LocalizedStringResource("DevSweep restarts in the language you pick and brings you right back here. You can change it any time in DevSweep ▸ Settings or View ▸ Language.",
                                                comment: "Welcome sheet, first page text under the language choice."),
                 choosesLanguage: true
             ),
@@ -250,9 +250,9 @@ private struct WelcomePage {
             ),
             WelcomePage(
                 icon: "switch.2",
-                title: LocalizedStringResource("Two sweeps in one", comment: "Welcome sheet, page 3 title: the app has two scan modes."),
-                story: LocalizedStringResource("**Developer** digs through toolchains and build output — the sawdust above.\n\n**System Data** is for everyone: app caches, old logs and forgotten iPhone backups — the mystery bulk that Settings lumps under “System Data”.\n\nSwitch between them any time with the tabs at the top.",
-                                               comment: "Welcome sheet, page 3 story. The bold words are the two mode tab names and must match their translations; 'System Data' is the term macOS System Settings uses. Markdown; keep blank lines between paragraphs.")
+                title: LocalizedStringResource("Four views of your disk", comment: "Welcome sheet, page 3 title: the app has four tabs."),
+                story: LocalizedStringResource("**Overview** shows where your space went — macOS, apps, your files and System Data.\n\n**Developer** digs through toolchains and build output. **System Data** finds app caches, old logs and forgotten iPhone backups. **Large Files** finds old installers, unfinished downloads and the biggest files in your folders.\n\nSwitch between them with the tabs at the top of the window.",
+                                               comment: "Welcome sheet, page 3 story. The bold words are the four tab names and must match their translations; 'System Data' is the term macOS System Settings uses. Markdown; keep blank lines between paragraphs.")
             ),
             WelcomePage(
                 icon: "checkmark.shield.fill",
