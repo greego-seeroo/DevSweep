@@ -1,7 +1,9 @@
-Nouveautés de DevSweep 1.4
+Nouveautés de DevSweep 1.5
 
-Désormais en cinq langues. DevSweep parle français, anglais, allemand, japonais et espagnol. Il suit la langue de votre Mac, et un nouveau bouton Langue dans l’en-tête vous laisse choisir vous-même : l’app se relance, rien n’est déplacé ni supprimé, et votre dernière analyse est conservée. Le premier lancement commence par le choix de la langue.
+Vue d’ensemble : un nouvel écran d’accueil. Voyez où est passé votre espace disque, dans les mêmes catégories que les réglages Stockage de macOS : macOS, Données système, Documents, Applications et plus encore, avec la taille de chaque app, les plus gros dossiers de votre Bibliothèque et ce que chaque onglet peut nettoyer.
 
-De la place pour grandir. L’en-tête se réorganise pour les langues plus longues et les grandes tailles de texte au lieu de couper les libellés.
+Fichiers volumineux : un nouvel onglet qui trouve les gros fichiers, les anciens installateurs et les téléchargements inachevés. Toutes les versions d’un installateur sont regroupées sous le nom de l’app, la plus récente en premier : supprimez les anciennes en un clic avec « Tout sélectionner sauf le plus récent » et gardez celle dont vous avez besoin.
 
-Sous le capot : chaque texte affiché par l’app vient désormais d’un seul catalogue de chaînes, les quantités utilisent de vrais pluriels, et tailles, nombres et dates suivent le format de votre région.
+Plus simple et plus accessible. Des onglets en haut, un champ de recherche natif, Dossiers, Outils et Langue dans la barre d’outils, et une fenêtre Réglages. Parcourez toute la liste au clavier, entendez chaque ligne clairement avec VoiceOver et lisez des badges Sûr / À vérifier / Protégé plus nets. Des animations discrètes partout, désactivées par « Réduire les animations ».
+
+En plus : des chiffres honnêtes pour la Corbeille quand macOS la garde privée, et de nombreuses corrections.

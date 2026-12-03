@@ -1,7 +1,9 @@
-What's New in DevSweep 1.4
+What's New in DevSweep 1.5
 
-Now in five languages. DevSweep speaks English, German, Japanese, French and Spanish. It follows your Mac's language, and a new Language button in the header lets you pick one yourself — the app relaunches, nothing is moved or deleted, and your last scan is kept. First launch starts with the language choice.
+Overview — a new home screen. See where your disk space went in the same categories as macOS Storage settings: macOS, System Data, Documents, Applications and more, with the size of every app, the biggest folders in your Library, and what each tab can clean.
 
-Room to grow. The header rearranges itself for longer languages and larger text sizes instead of cutting labels off.
+Large Files — a new tab that finds big files, old installers and unfinished downloads. Every build of an installer is grouped under its app's name, newest first: clear the old builds in one click with "Select all but newest" and keep the one you need.
 
-Under the hood: every piece of text the app shows now comes from one String Catalog, counts use proper plurals, and sizes, numbers and dates follow your region's format.
+Simpler and more accessible. Tabs at the top, a native search field, Folders, Tools and Language in the toolbar, and a Settings window. Use the whole list from the keyboard, hear each row clearly with VoiceOver, and read clearer Safe / Review / Protected badges. Gentle animations throughout, switched off by Reduce Motion.
+
+Plus honest Trash figures when macOS keeps the Trash private, and many fixes.

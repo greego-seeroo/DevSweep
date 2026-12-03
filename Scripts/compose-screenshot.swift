@@ -1,16 +1,22 @@
-// Places a window capture under a headline on a 2560×1600 App Store canvas,
-// in the app icon's colours. Used by Scripts/app-store-screenshots.sh.
+// Places a window capture under a headline on an App Store canvas (2560×1600
+// by default; pass a size for 2880×1800 and the other accepted Mac sizes), in
+// the app icon's colours. The PNG has no alpha channel — App Store Connect
+// refuses transparent screenshots. Used by Scripts/app-store-screenshots.sh
+// and Scripts/store-screenshots.sh.
 //
-//   compose-screenshot <window.png> <headline> <out.png>
+//   compose-screenshot <window.png> <headline> <out.png> [width height]
 import AppKit
 
 let args = CommandLine.arguments
-guard args.count == 4, let window = NSImage(contentsOfFile: args[1]) else {
-    FileHandle.standardError.write("usage: compose-screenshot <window.png> <headline> <out.png>\n".data(using: .utf8)!)
+guard args.count == 4 || args.count == 6, let window = NSImage(contentsOfFile: args[1]) else {
+    FileHandle.standardError.write("usage: compose-screenshot <window.png> <headline> <out.png> [width height]\n".data(using: .utf8)!)
     exit(1)
 }
 let headline = args[2]
-let W = 2560, H = 1600
+let W = args.count == 6 ? Int(args[4]) ?? 2560 : 2560
+let H = args.count == 6 ? Int(args[5]) ?? 1600 : 1600
+// Layout scales with the canvas (it was tuned at 2560 wide).
+let k = CGFloat(W) / 2560
 
 func rgb(_ hex: UInt32, _ a: CGFloat = 1) -> NSColor {
     NSColor(srgbRed: CGFloat((hex >> 16) & 0xff) / 255, green: CGFloat((hex >> 8) & 0xff) / 255,
@@ -33,7 +39,7 @@ NSGradient(colors: [rgb(0xFFFFFF, 0.22), rgb(0xFFFFFF, 0)])!
     .draw(in: NSBezierPath(rect: canvas), relativeCenterPosition: NSPoint(x: -0.6, y: 0.7))
 
 // Window: as large as fits under the headline band, anchored near the bottom.
-let band: CGFloat = 330, bottom: CGFloat = 70, side: CGFloat = 160
+let band: CGFloat = 330 * k, bottom: CGFloat = 70 * k, side: CGFloat = 160 * k
 let px = window.representations.first.map { NSSize(width: $0.pixelsWide, height: $0.pixelsHigh) } ?? window.size
 let scale = min((CGFloat(W) - 2 * side) / px.width, (CGFloat(H) - band - bottom) / px.height)
 let size = NSSize(width: px.width * scale, height: px.height * scale)
@@ -41,14 +47,14 @@ let frame = NSRect(x: (CGFloat(W) - size.width) / 2, y: bottom, width: size.widt
 NSGraphicsContext.saveGraphicsState()
 let shadow = NSShadow()
 shadow.shadowColor = rgb(0x041A33, 0.45)
-shadow.shadowBlurRadius = 60
-shadow.shadowOffset = NSSize(width: 0, height: -24)
+shadow.shadowBlurRadius = 60 * k
+shadow.shadowOffset = NSSize(width: 0, height: -24 * k)
 shadow.set()
 window.draw(in: frame, from: .zero, operation: .sourceOver, fraction: 1)
 NSGraphicsContext.restoreGraphicsState()
 
 // Headline: one line, centred in the band, shrunk until it fits.
-var pt: CGFloat = 96
+var pt: CGFloat = 96 * k
 var text: NSAttributedString
 repeat {
     let style = NSMutableParagraphStyle(); style.alignment = .center
@@ -64,4 +70,14 @@ let bandMid = CGFloat(H) - (CGFloat(H) - frame.maxY) / 2
 text.draw(in: NSRect(x: side, y: bandMid - th / 2, width: CGFloat(W) - 2 * side, height: th))
 
 NSGraphicsContext.restoreGraphicsState()
-try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: args[3]))
+
+// Flatten to RGB without an alpha channel before writing.
+import ImageIO
+import UniformTypeIdentifiers
+let flat = CGContext(data: nil, width: W, height: H, bitsPerComponent: 8, bytesPerRow: 0,
+                     space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                     bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+flat.draw(rep.cgImage!, in: CGRect(x: 0, y: 0, width: W, height: H))
+let dest = CGImageDestinationCreateWithURL(URL(fileURLWithPath: args[3]) as CFURL, UTType.png.identifier as CFString, 1, nil)!
+CGImageDestinationAddImage(dest, flat.makeImage()!, nil)
+CGImageDestinationFinalize(dest)

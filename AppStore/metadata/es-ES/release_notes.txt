@@ -1,7 +1,9 @@
-Novedades de DevSweep 1.4
+Novedades de DevSweep 1.5
 
-Ahora en cinco idiomas. DevSweep habla español, inglés, alemán, japonés y francés. Sigue el idioma de tu Mac, y un nuevo botón Idioma en la cabecera te deja elegir uno tú mismo: la app se reabre, no se mueve ni se borra nada y tu último análisis se conserva. El primer arranque empieza por la elección del idioma.
+Resumen: una nueva pantalla de inicio. Mira adónde ha ido tu espacio en disco, con las mismas categorías que los ajustes de Almacenamiento de macOS: macOS, Datos del sistema, Documentos, Aplicaciones y más, con el tamaño de cada app, las carpetas más grandes de tu Biblioteca y lo que puede limpiar cada pestaña.
 
-Sitio para crecer. La cabecera se reorganiza con idiomas más largos y tamaños de texto grandes en lugar de cortar las etiquetas.
+Archivos grandes: una nueva pestaña que encuentra archivos grandes, instaladores antiguos y descargas sin terminar. Todas las versiones de un instalador se agrupan bajo el nombre de su app, la más reciente primero: borra las antiguas con un clic con «Seleccionar todo salvo el más reciente» y quédate con la que necesitas.
 
-Por dentro: todo el texto que muestra la app sale ahora de un único catálogo de cadenas, los recuentos usan plurales de verdad y los tamaños, números y fechas siguen el formato de tu región.
+Más sencilla y más accesible. Pestañas arriba, un campo de búsqueda nativo, Carpetas, Herramientas e Idioma en la barra de herramientas y una ventana de Ajustes. Maneja toda la lista con el teclado, escucha cada fila con claridad con VoiceOver y lee mejor las etiquetas Seguro / Revisar / Protegido. Animaciones discretas en toda la app, que se desactivan con «Reducir movimiento».
+
+Además: cifras honestas de la Papelera cuando macOS la mantiene privada, y muchas correcciones.
